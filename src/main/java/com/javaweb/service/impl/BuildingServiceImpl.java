@@ -12,6 +12,7 @@ import com.javaweb.service.BuildingService;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -71,10 +72,12 @@ public class BuildingServiceImpl implements BuildingService {
     }
 
     @Override
+    @Transactional
     public void deleteBuilding(List<Long> ids) {
-        for (Long id : ids) {
-            buildingRepository.deleteById(id);
-        }
+//        for (Long id : ids) {
+//            buildingRepository.deleteById(id);
+//        }
+        buildingRepository.deleteAllByIdIn(ids);
     }
 
     @Override

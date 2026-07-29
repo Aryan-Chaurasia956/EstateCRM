@@ -4,15 +4,19 @@ import com.javaweb.constant.SystemConstant;
 import com.javaweb.converter.RoleConverter;
 import com.javaweb.converter.UserConverter;
 import com.javaweb.entity.BuildingEntity;
+import com.javaweb.entity.CustomerEntity;
 import com.javaweb.model.dto.AssignmentBuildingDTO;
+import com.javaweb.model.dto.AssignmentCustomerDTO;
 import com.javaweb.model.dto.PasswordDTO;
 import com.javaweb.model.dto.UserDTO;
 import com.javaweb.entity.RoleEntity;
 import com.javaweb.entity.UserEntity;
 import com.javaweb.exception.MyException;
 import com.javaweb.model.request.AssignmentBuildingRequest;
+import com.javaweb.model.request.AssignmentCustomerRequest;
 import com.javaweb.model.response.StaffResponseDTO;
 import com.javaweb.repository.BuildingRepository;
+import com.javaweb.repository.CustomerRepository;
 import com.javaweb.repository.RoleRepository;
 import com.javaweb.repository.UserRepository;
 import com.javaweb.service.IUserService;
@@ -45,6 +49,11 @@ public class UserService implements IUserService {
 
     @Autowired
     private BuildingRepository buildingRepository;
+
+    @Autowired
+    private CustomerRepository customerRepository;
+
+
 
     @Override
     public UserDTO findOneByUserNameAndStatus(String name, int status) {
@@ -128,6 +137,38 @@ public class UserService implements IUserService {
         List<UserEntity> staffs = userRepository.findByIdIn(assignmentBuildingRequest.getStaffIds());
         building.setStaffs(staffs);
         buildingRepository.save(building);
+    }
+
+    @Override
+    public AssignmentCustomerDTO getStaffsOfCustomer(long id) {
+        List<UserEntity> staffs = userRepository.findByStatusAndRoles_Code(1, "STAFF");
+        CustomerEntity cus = customerRepository.findById(id).get();
+        List<UserEntity> staffsOfCustomer = cus.getStaffs();
+        AssignmentCustomerDTO result = new AssignmentCustomerDTO();
+        result.setCustomerId(cus.getId());
+        List<StaffResponseDTO> responses = new ArrayList<>();
+        for (UserEntity staff : staffs) {
+            StaffResponseDTO res = new StaffResponseDTO();
+            res.setFullName(staff.getFullName());
+            res.setStaffId(staff.getId());
+            if (staffsOfCustomer.contains(staff)) {
+                res.setChecked("checked");
+            }
+            else {
+                res.setChecked("");
+            }
+            responses.add(res);
+        }
+        result.setStaffs(responses);
+        return result;
+    }
+
+    @Override
+    public void updateStaffsOfCustomer(AssignmentCustomerRequest assignmentCustomerRequest) {
+        CustomerEntity cus = customerRepository.findById(assignmentCustomerRequest.getCustomerId()).get();
+        List<UserEntity> staffs = userRepository.findByIdIn(assignmentCustomerRequest.getStaffIds());
+        cus.setStaffs(staffs);
+        customerRepository.save(cus);
     }
 
     @Override

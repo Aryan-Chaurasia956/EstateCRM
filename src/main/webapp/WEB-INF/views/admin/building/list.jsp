@@ -158,19 +158,24 @@
                                 </form:form>
                             </div>
                         </div>
-                        <div class="pull-right">
-                            <a href="/admin/building-edit">
-                                <button class="btn btn-white btn-info btn-bold" title="Add Building">
-                                    Add <i class="ace-icon fa fa-plus bigger-120 blue"></i>
+                        <security:authorize access="hasRole('ADMIN')">
+                            <div class="pull-right">
+                                <a href="/admin/building-edit">
+                                    <button class="btn btn-white btn-info btn-bold" title="Add Building">
+                                        Add <i class="ace-icon fa fa-plus bigger-120 blue"></i>
+                                    </button>
+                                </a>
+                            </div>
+                        </security:authorize>
+                        <security:authorize access="hasRole('ADMIN')">
+                            <div class="pull-right">
+                                <button id="btnDeleteBuildings" class="btn btn-white btn-danger btn-bold"
+                                        title="Delete Building">
+                                    Delete <i class="ace-icon fa fa-trash bigger-120 red"></i>
                                 </button>
-                            </a>
-                        </div>
-                        <div class="pull-right">
-                            <button id="btnDeleteBuildings" class="btn btn-white btn-danger btn-bold"
-                                    title="Delete Building">
-                                Delete <i class="ace-icon fa fa-trash bigger-120 red"></i>
-                            </button>
-                        </div>
+                            </div>
+                        </security:authorize>
+
                     </div>
                 </div><!-- /.col -->
             </div><!-- SearchFieldEnd -->
@@ -228,21 +233,25 @@
                                         <td>${building.brokerageFee}</td>
                                         <td>
                                             <div class="hidden-sm hidden-xs btn-group">
-                                                <button onclick="assignBuilding(${building.id})"
-                                                        class="btn btn-xs btn-success" title="Giao tòa nhà">
-                                                    <i class="ace-icon fa fa-check bigger-120"></i>
-                                                </button>
+                                                <security:authorize access="hasRole('ADMIN')">
+                                                    <button onclick="assignBuilding(${building.id})"
+                                                            class="btn btn-xs btn-success" title="Giao tòa nhà">
+                                                        <i class="ace-icon fa fa-check bigger-120"></i>
+                                                    </button>
+                                                </security:authorize>
 
                                                 <a href="/admin/building-edit-${building.id}"
                                                    class="btn btn-xs btn-info"
                                                    title="Sửa tòa nhà">
                                                     <i class="ace-icon fa fa-pencil bigger-120"></i>
                                                 </a>
+                                                <security:authorize access="hasRole('ADMIN')">
+                                                    <button onclick="deleteBuilding(${building.id})"
+                                                            class="btn btn-xs btn-danger" title="Xóa tòa nhà">
+                                                        <i class="ace-icon fa fa-trash-o bigger-120"></i>
+                                                    </button>
+                                                </security:authorize>
 
-                                                <button onclick="deleteBuilding(${building.id})"
-                                                        class="btn btn-xs btn-danger" title="Xóa tòa nhà">
-                                                    <i class="ace-icon fa fa-trash-o bigger-120"></i>
-                                                </button>
                                             </div>
                                         </td>
                                     </tr>
@@ -335,6 +344,9 @@
             alert("Vui lòng chọn ít nhất một tòa nhà để xóa!");
             return;
         }
+        if (!confirm("Bạn có chắc là muốn xóa các tòa nhà này?")) {
+            return;
+        }
         $.ajax({
             type: "DELETE",
             url: "/api/building/" + ids,
@@ -352,6 +364,9 @@
 
     function deleteBuilding(buildingId) {
         let ids = [buildingId];
+        if (!confirm("Bạn có chắc là muốn xóa tòa nhà này?")) {
+            return;
+        }
         $.ajax({
             type: "DELETE",
             url: "/api/building/" + ids,

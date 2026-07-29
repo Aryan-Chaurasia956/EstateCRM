@@ -1,10 +1,12 @@
 package com.javaweb.service;
 
 import com.javaweb.model.dto.AssignmentBuildingDTO;
+import com.javaweb.model.dto.AssignmentCustomerDTO;
 import com.javaweb.model.dto.PasswordDTO;
 import com.javaweb.model.dto.UserDTO;
 import com.javaweb.exception.MyException;
 import com.javaweb.model.request.AssignmentBuildingRequest;
+import com.javaweb.model.request.AssignmentCustomerRequest;
 import com.javaweb.model.response.ResponseDTO;
 import org.springframework.data.domain.Pageable;
 
@@ -29,4 +31,6 @@ public interface IUserService {
     Map<Long, String> getAllStaff();
     AssignmentBuildingDTO getStaffsOfBuilding(long buildingId);
     void updateStaffsOfBuilding(AssignmentBuildingRequest assignmentBuildingRequest);
+    AssignmentCustomerDTO getStaffsOfCustomer(long id);
+    void updateStaffsOfCustomer(AssignmentCustomerRequest  assignmentCustomerRequest);
 }

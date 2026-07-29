@@ -30,32 +30,23 @@ public class CustomSuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
     }
 
     public String determineTargetUrl(Authentication authentication) {
-        String url = "";
+        // Đặt URL mặc định là Trang chủ (/trang-chu) để không bao giờ bị trả về chuỗi rỗng ""
+        String url = SystemConstant.HOME;
         List<String> roles = SecurityUtils.getAuthorities();
-//        if (isUser(roles)) {
-//            url = SystemConstant.HOME;
-//        } else if (isAdmin(roles)) {
-//            url = SystemConstant.ADMIN_HOME;
-//        }
-//        return url;
-        if (isUser(roles)) {
-            url = SystemConstant.HOME;
-        } else if (isAdmin(roles)) {
+
+        if (isAdminOrStaff(roles)) {
             url = SystemConstant.ADMIN_HOME;
+        } else if (isUser(roles)) {
+            url = SystemConstant.HOME;
         }
         return url;
     }
 
-    public void setRedirectStrategy(RedirectStrategy redirectStrategy) {
-        this.redirectStrategy = redirectStrategy;
-    }
-
-    public RedirectStrategy getRedirectStrategy() {
-        return redirectStrategy;
-    }
-
-    private boolean isAdmin(List<String> roles) {
-        if (roles.contains(SystemConstant.ADMIN_ROLE) || roles.contains(SystemConstant.MANAGER_ROLE)) {
+    private boolean isAdminOrStaff(List<String> roles) {
+        // Bổ sung thêm kiểm tra STAFF_ROLE cùng với ADMIN và MANAGER
+        if (roles.contains(SystemConstant.ADMIN_ROLE)
+                || roles.contains(SystemConstant.MANAGER_ROLE)
+                || roles.contains(SystemConstant.STAFF_ROLE)) {
             return true;
         }
         return false;
@@ -66,5 +57,13 @@ public class CustomSuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
             return true;
         }
         return false;
+    }
+
+    public void setRedirectStrategy(RedirectStrategy redirectStrategy) {
+        this.redirectStrategy = redirectStrategy;
+    }
+
+    public RedirectStrategy getRedirectStrategy() {
+        return redirectStrategy;
     }
 }
