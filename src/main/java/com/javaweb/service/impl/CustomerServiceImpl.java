@@ -67,7 +67,13 @@ public class CustomerServiceImpl implements CustomerService {
     @Override
     @Transactional
     public void deleteCustomers(List<Long> ids) {
-        customerRepository.deleteAllByIdIn(ids);
+        List<CustomerEntity> mod = new ArrayList<>();
+        for (Long id : ids) {
+            CustomerEntity res = customerRepository.findById(id).get();
+            res.setIsActive(0);
+            mod.add(res);
+        }
+        customerRepository.saveAll(mod);
     }
 }
 

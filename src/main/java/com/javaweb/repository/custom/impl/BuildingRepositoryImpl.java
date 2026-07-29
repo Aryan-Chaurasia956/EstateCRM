@@ -25,7 +25,7 @@ public class BuildingRepositoryImpl implements BuildingRepositoryCustom {
 
         StringBuilder sql = new StringBuilder("SELECT DISTINCT b.* FROM building b ");
         StringBuilder join = new StringBuilder();
-        StringBuilder where = new StringBuilder(" WHERE 1 = 1 ");
+        StringBuilder where = new StringBuilder(" WHERE 1 = 1 AND ");
 
         // join rentarea khi tìm theo diện tích
         if (rq.getAreaFrom() != null || rq.getAreaTo() != null) {
