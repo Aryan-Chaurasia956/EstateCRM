@@ -9,6 +9,7 @@ public class UserDTO extends AbstractDTO {
     private String userName;
     private String fullName;
     private String password;
+    private String email;
     private Integer status;
     private List<RoleDTO> roles = new ArrayList<>();
     private String roleName;
@@ -77,5 +78,13 @@ public class UserDTO extends AbstractDTO {
 
     public void setRoleDTOs(Map<String, String> roleDTOs) {
         this.roleDTOs = roleDTOs;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 }

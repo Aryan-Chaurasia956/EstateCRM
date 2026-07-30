@@ -7,6 +7,7 @@
         <pattern>/access-denied</pattern>
         <pattern>/ckfinder*</pattern>
         <pattern>/logout</pattern>
+        <pattern>/sign-up*</pattern>
     </excludes>
 
     <decorator name="web" page="web.jsp">
