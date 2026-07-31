@@ -4,9 +4,9 @@ COPY pom.xml .
 RUN mvn dependency:go-offline
 COPY src ./src
 RUN mvn clean package -DskipTests
-FROM tomcat:9.0-jre8-alpine
-RUN rm -rf /usr/local/tomcat/webapps/ROOT
-COPY --from=build /app/target/*.war /usr/local/tomcat/webapps/ROOT.war
+FROM openjdk:8-jre-alpine
+WORKDIR /app
+COPY --from=build /app/target/*.war app.war
 EXPOSE 8080
-ENV CATALINA_OPTS="-Xmx300m -XX:MaxMetaspaceSize=128m"
-CMD sed -i -e "s/8080/${PORT:-8080}/g" /usr/local/tomcat/conf/server.xml && catalina.sh run
+ENV JAVA_OPTS="-Xmx300m -Xms150m"
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -Dserver.port=${PORT:-8080} -jar app.war"]
