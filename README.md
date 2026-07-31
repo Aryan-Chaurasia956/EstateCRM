@@ -94,6 +94,21 @@ EstateBuilding/
 
 ## 🚀 Setup & Installation
 
+You can use the website I have already deployed, or clone it to your machine to run locally.
+### If you wish to use the existing website, here are three types of accounts you can use to log in:
+
+1. Usename: admin
+
+   Password: 123456
+
+2. Usename: nguoidung
+
+   Password: 123456
+
+3. Usename: nhanvien
+
+   Password: 123456
+
 ### Prerequisites
 * **JDK:** 8 or higher
 * **Maven:** 3.x
