@@ -1,17 +1,12 @@
-# Sử dụng môi trường Maven và Java 17 (Bạn có thể đổi số 17 thành 8 hoặc 11 tuỳ phiên bản máy bạn)
-FROM maven:3.8.5-openjdk-24
-
-# Khai báo thư mục làm việc bên trong server
+FROM maven:3.8.5-openjdk-8 AS build
 WORKDIR /app
-
-# Copy toàn bộ code từ GitHub vào server
-COPY . .
-
-# Build dự án (bỏ qua test)
-RUN mvn clean install -DskipTests
-
-# Mở cổng mạng
+COPY pom.xml .
+RUN mvn dependency:go-offline
+COPY src ./src
+RUN mvn clean package -DskipTests
+FROM tomcat:9.0-jre8-alpine
+RUN rm -rf /usr/local/tomcat/webapps/ROOT
+COPY --from=build /app/target/*.war /usr/local/tomcat/webapps/ROOT.war
 EXPOSE 8080
-
-# Lệnh chạy ứng dụng Spring Boot
-CMD ["mvn", "spring-boot:run"]
+ENV CATALINA_OPTS="-Xmx300m -XX:MaxMetaspaceSize=128m"
+CMD sed -i -e "s/8080/${PORT:-8080}/g" /usr/local/tomcat/conf/server.xml && catalina.sh run
