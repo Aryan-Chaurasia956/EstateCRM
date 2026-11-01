@@ -118,7 +118,7 @@ You can use the website I have already deployed, or clone it to your machine to 
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/your-username/EstateBuilding.git
+   git clone https://github.com/BrambleClaw123/EstateBuilding.git
    cd EstateBuilding
    ```
 
