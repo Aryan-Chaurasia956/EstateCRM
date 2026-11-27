@@ -62,10 +62,11 @@ public class BuildingServiceImpl implements BuildingService {
         BuildingEntity building = buildingRepository.findById(id).get();
         BuildingDTO buildingDTO = modelMapper.map(building, BuildingDTO.class);
         buildingDTO.setRentArea(createRentArea(building.getRentAreas()));
-        List<String> list = building.getType().length() <= 2
+        List<String> list = (building.getType() == null || building.getType().length() <= 2)
                 ? new ArrayList<>()
                 : Arrays.stream(building.getType().substring(1, building.getType().length() - 1).split(","))
                 .map(String::trim)
+                .filter(s -> !s.isEmpty())
                 .collect(Collectors.toList());
         buildingDTO.setTypeCode(list);
         return buildingDTO;

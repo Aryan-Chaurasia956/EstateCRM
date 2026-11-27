@@ -9,61 +9,22 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sản phẩm</title>
+    <title>Properties</title>
 </head>
 
 <body>
 <div class="page-wrapper">
-    <%--<header>--%>
-        <%--<!-- MENU  -->--%>
-        <%--<div class="p-4">--%>
-            <%--<div class="row navbar">--%>
-                <%--<div class="col-12 col-md-3">--%>
-                    <%--<div class="logo">--%>
-                        <%--<a href="/trang-chu">--%>
-                            <%--<img src="https://bizweb.dktcdn.net/100/328/362/themes/894751/assets/logo.png?1676257083798"--%>
-                                 <%--alt="">--%>
-                        <%--</a>--%>
-                    <%--</div>--%>
-                <%--</div>--%>
-                <%--<div class="col-12 col-md-6">--%>
-                    <%--<div class="item-menu">--%>
-                        <%--<div class="nav nav1">--%>
-                            <%--<div class="nav-item p-2"><a class="nav-item-link" href="/trang-chu"><span>Trang--%>
-                                            <%--chủ</span></a></div>--%>
-                            <%--<div class="nav-item p-2"><a class="nav-item-link" href="/gioi-thieu"><span>Giới--%>
-                                            <%--thiệu</span></a></div>--%>
-                            <%--<div class="nav-item p-2"><a class="nav-item-link" href=""><span--%>
-                                    <%--style="color: var(--primary-color);">Sản phẩm</span></a></div>--%>
-                            <%--<div class="nav-item p-2"><a class="nav-item-link" href="/tin-tuc"><span>Tin--%>
-                                            <%--tức</span></a>--%>
-                            <%--</div>--%>
-                            <%--<div class="nav-item p-2"><a href='<c:url value='/lien-he'/>'><span>Liên hệ--%>
-                                    <%--</span></a>--%>
-                            <%--</div>--%>
-
-                        <%--</div>--%>
-                    <%--</div>--%>
-                <%--</div>--%>
-                <%--<div class="col-12 col-md-3">--%>
-                    <%--<button class="btn btn-primary px-4">--%>
-                        <%--Liên hệ tư vấn--%>
-                    <%--</button>--%>
-                <%--</div>--%>
-            <%--</div>--%>
-        <%--</div>--%>
-    <%--</header>--%>
     <!-- INTRO  -->
     <div class="intro text-center">
-        <div class="title-page">Tất cả dự án</div>
+        <div class="title-page">All Projects</div>
         <div class="row">
             <div class="col-xs-12 a-left">
                 <ul class="desc-intro">
                     <li class="home">
-                        <a href="./ViewHome.html"><span style="color:#fff">Trang chủ</span></a>
+                        <a href="/trang-chu"><span style="color:#fff">Home</span></a>
                         <span class="mx-1" style="color:#fff"> / </span>
                     </li>
-                    <li class="intro-item"><span>Tất cả sản phẩm</span></li>
+                    <li class="intro-item"><span>All Properties</span></li>
                 </ul>
             </div>
         </div>
@@ -71,337 +32,83 @@
     <!-- SEARCH  -->
     <div class="search">
         <div class="container">
+            <form action="/san-pham" method="GET">
             <div class="row">
                 <div class="col-12 col-md-3 search-item">
-                    <p class="search-text">Chọn tỉnh/thành phố</p>
-                    <select class="search-option" name="search-option" id="search-option">
-                        <option value>- Tỉnh/thành phố</option>
-                        <option value="">TP.Đà Nẵng</option>
-                        <option value="">TP.Hồ Chí Minh</option>
-                        <option value="">TP.Hà Nội</option>
-                        <option value="">TP.Cần Thơ</option>
-                    </select>
+                    <p class="search-text">Property Name</p>
+                    <input type="text" class="search-option" name="name" value="${modelSearch.name}" placeholder="Search by property name..."/>
                 </div>
                 <div class="col-12 col-md-3 search-item">
-                    <p class="search-text">Chọn quận/huyện</p>
-                    <select class="search-option" name="search-option" id="search-option">
-                        <option value>- Quận/huyện</option>
+                    <p class="search-text">Select City / District</p>
+                    <select class="search-option" name="district" id="search-district">
+                        <option value="">-- All Cities / Districts --</option>
+                        <c:forEach var="item" items="${districts}">
+                            <option value="${item.key}" ${modelSearch.district == item.key ? 'selected' : ''}>${item.value}</option>
+                        </c:forEach>
                     </select>
                 </div>
 
                 <div class="col-12 col-md-3 search-item">
-                    <p class="search-text">Chọn loại bất động sản</p>
-                    <select class="search-option" name="search-option" id="search-option">
-                        <option value>- Loại bất động sản</option>
+                    <p class="search-text">Select Property Type</p>
+                    <select class="search-option" name="typeCode" id="search-type">
+                        <option value="">-- All Property Types --</option>
+                        <c:forEach var="item" items="${types}">
+                            <option value="${item.key}">${item.value}</option>
+                        </c:forEach>
                     </select>
                 </div>
                 <div class="col-12 col-md-3 search-btn">
-                    <button class="search-btn-text pb-0">
+                    <button type="submit" class="search-btn-text pb-0">
                         <i class="fa-solid fa-magnifying-glass search-btn-icon"></i>
-                        <span>Tìm kiếm nhanh</span>
+                        <span>Quick Search</span>
                     </button>
                 </div>
             </div>
+            </form>
         </div>
     </div>
 
     <!-- CONTENT  -->
     <div class="product mt-5">
         <div class="container">
+            <c:if test="${empty buildings}">
+                <div class="alert alert-info text-center">
+                    No properties matched your search filters. <a href="/san-pham" class="alert-link">Show all properties</a>.
+                </div>
+            </c:if>
             <div class="row">
-                <div class="col-12 col-md-4 mb-3">
-                    <div class="product1 vip">
-                        <div class="product1-image new"></div>
+                <c:forEach var="building" items="${buildings}" varStatus="st">
+                    <div class="col-12 col-md-4 mb-4">
+                        <div class="product1 ${st.index % 2 == 0 ? 'vip' : 'hot'}">
+                            <div class="product${(st.index % 3) + 1}-image new"></div>
 
-                        <div class="product1-conntent">
-                            <div class="product1-conntent-header">
-                                <a href="">Căn hộ chung cư tại Sky Park Residence</a>
+                            <div class="product1-conntent">
+                                <div class="product1-conntent-header">
+                                    <a href="/property-detail-${building.id}">${building.name}</a>
+                                </div>
+                                <span class="product1-conntent-title">Premium commercial and residential spaces at ${building.name}. Manager: ${not empty building.managerName ? building.managerName : 'SkyLand Team'}.</span>
+                                <ul class="product1-conntent-list">
+                                    <li class="product1-conntent-item">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        <span>${building.address}</span>
+                                    </li>
+                                    <li class="product1-conntent-item">
+                                        <i class="fa-solid fa-building"></i>
+                                        <span>Floor Area: ${not empty building.floorArea ? building.floorArea : '-'} sq.ft | Basements: ${not empty building.numberOfBasement ? building.numberOfBasement : 0}</span>
+                                    </li>
+                                    <li class="product1-conntent-item">
+                                        <i class="fa-solid fa-earth-asia"></i>
+                                        <span>Rental Units: ${not empty building.rentArea ? building.rentArea : '-'} sq.ft</span>
+                                    </li>
+                                </ul>
                             </div>
-                            <span class="product1-conntent-title">Dự án Sky Park Residence số 3 Tôn Thất Thuyết đang
-                                    trong quá trình hoàn thiện để đáp ứng tiến độ bàn giao nhà trong năm 2018. Khách
-                                    hàng có thể thăm quan và giám sát trực tiếp chất lương công trình cũng như thưởng
-                                    ngoạn tầm view tuyệt đẹp ra hai công viên lớn nhất quận Cầu Giấy.</span>
-                            <ul class="product1-conntent-list">
-                                <li class="product1-conntent-item">
-                                    <i class="fa-solid fa-location-dot"></i>
-                                    <span>Số 03 Tôn Thất thuyết</span>
-                                </li>
-                                <li class="product1-conntent-item">
-                                    <i class="fa-solid fa-building"></i>
-                                    <span>Loại BĐS: Chung cư</span>
-                                </li>
-                                <li class="product1-conntent-item">
-                                    <i class="fa-solid fa-earth-asia"></i>
-                                    <span>Diện tích: 78m2 - 146m2</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="product1-footer">
-                            <span class="product1-footer-cost">2,5 Tỷ</span>
-                            <button class="product1-footer-detail"><a href="./ChiTiet.html" style="color:#fff">Xem
-                                chi
-                                tiết</a></button>
+                            <div class="product1-footer">
+                                <span class="product1-footer-cost">&#8377;${not empty building.rentPrice ? building.rentPrice : 'N/A'}K/mo</span>
+                                <button type="button" class="product1-footer-detail" onclick="window.location.href='/property-detail-${building.id}'"><a href="/property-detail-${building.id}" style="color:#fff">View Details</a></button>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-12 col-md-4">
-                    <div class="product1 vip">
-                        <div class="product1-image new"></div>
-
-                        <div class="product1-conntent">
-                            <div class="product1-conntent-header">
-                                <a href="">Căn hộ chung cư tại Sky Park Residence</a>
-                            </div>
-                            <span class="product1-conntent-title">Dự án Sky Park Residence số 3 Tôn Thất Thuyết đang
-                                    trong quá trình hoàn thiện để đáp ứng tiến độ bàn giao nhà trong năm 2018. Khách
-                                    hàng có thể thăm quan và giám sát trực tiếp chất lương công trình cũng như thưởng
-                                    ngoạn tầm view tuyệt đẹp ra hai công viên lớn nhất quận Cầu Giấy.</span>
-                            <ul class="product1-conntent-list">
-                                <li class="product1-conntent-item">
-                                    <svg class="svg-inline--fa fa-location-dot" aria-hidden="true" focusable="false"
-                                         data-prefix="fas" data-icon="location-dot" role="img"
-                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                              d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 256c-35.3 0-64-28.7-64-64s28.7-64 64-64s64 28.7 64 64s-28.7 64-64 64z">
-                                        </path>
-                                    </svg><!-- <i class="fa-solid fa-location-dot"></i> Font Awesome fontawesome.com -->
-                                    <span>Số 03 Tôn Thất thuyết</span>
-                                </li>
-                                <li class="product1-conntent-item">
-                                    <svg class="svg-inline--fa fa-building" aria-hidden="true" focusable="false"
-                                         data-prefix="fas" data-icon="building" role="img"
-                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                              d="M48 0C21.5 0 0 21.5 0 48V464c0 26.5 21.5 48 48 48h96V432c0-26.5 21.5-48 48-48s48 21.5 48 48v80h96c26.5 0 48-21.5 48-48V48c0-26.5-21.5-48-48-48H48zM64 240c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V240zm112-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V240c0-8.8 7.2-16 16-16zm80 16c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H272c-8.8 0-16-7.2-16-16V240zM80 96h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16zm80 16c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V112zM272 96h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H272c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16z">
-                                        </path>
-                                    </svg><!-- <i class="fa-solid fa-building"></i> Font Awesome fontawesome.com -->
-                                    <span>Loại BĐS: Chung cư</span>
-                                </li>
-                                <li class="product1-conntent-item">
-                                    <svg class="svg-inline--fa fa-earth-asia" aria-hidden="true" focusable="false"
-                                         data-prefix="fas" data-icon="earth-asia" role="img"
-                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                              d="M51.7 295.1l31.7 6.3c7.9 1.6 16-.9 21.7-6.6l15.4-15.4c11.6-11.6 31.1-8.4 38.4 6.2l9.3 18.5c4.8 9.6 14.6 15.7 25.4 15.7c15.2 0 26.1-14.6 21.7-29.2l-6-19.9c-4.6-15.4 6.9-30.9 23-30.9h2.3c13.4 0 25.9-6.7 33.3-17.8l10.7-16.1c5.6-8.5 5.3-19.6-.8-27.7l-16.1-21.5c-10.3-13.7-3.3-33.5 13.4-37.7l17-4.3c7.5-1.9 13.6-7.2 16.5-14.4l16.4-40.9C303.4 52.1 280.2 48 256 48C141.1 48 48 141.1 48 256c0 13.4 1.3 26.5 3.7 39.1zm407.7 4.6c-3-.3-6-.1-9 .8l-15.8 4.4c-6.7 1.9-13.8-.9-17.5-6.7l-2-3.1c-6-9.4-16.4-15.1-27.6-15.1s-21.6 5.7-27.6 15.1l-6.1 9.5c-1.4 2.2-3.4 4.1-5.7 5.3L312 330.1c-18.1 10.1-25.5 32.4-17 51.3l5.5 12.4c8.6 19.2 30.7 28.5 50.5 21.1l2.6-1c10-3.7 21.3-2.2 29.9 4.1l1.5 1.1c37.2-29.5 64.1-71.4 74.4-119.5zM512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM144.5 348.1c-2.1 8.6 3.1 17.3 11.6 19.4l32 8c8.6 2.1 17.3-3.1 19.4-11.6s-3.1-17.3-11.6-19.4l-32-8c-8.6-2.1-17.3 3.1-19.4 11.6zm92-20c-2.1 8.6 3.1 17.3 11.6 19.4s17.3-3.1 19.4-11.6l8-32c2.1-8.6-3.1-17.3-11.6-19.4s-17.3 3.1-19.4 11.6l-8 32zM343.2 113.7c-7.9-4-17.5-.7-21.5 7.2l-16 32c-4 7.9-.7 17.5 7.2 21.5s17.5 .7 21.5-7.2l16-32c4-7.9 .7-17.5-7.2-21.5z">
-                                        </path>
-                                    </svg><!-- <i class="fa-solid fa-earth-asia"></i> Font Awesome fontawesome.com -->
-                                    <span>Diện tích: 78m2 - 146m2</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="product1-footer">
-                            <span class="product1-footer-cost">2,5 Tỷ</span>
-                            <button class="product1-footer-detail"><a href="./ChiTiet.html" style="color:#fff">Xem
-                                chi
-                                tiết</a></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-4">
-                    <div class="product1 vip">
-                        <div class="product1-image new"></div>
-                        <div class="product1-conntent">
-                            <div class="product1-conntent-header">
-                                <a href="">Căn hộ chung cư tại Sky Park Residence</a>
-                            </div>
-                            <span class="product1-conntent-title">Dự án Sky Park Residence số 3 Tôn Thất Thuyết đang
-                                    trong quá trình hoàn thiện để đáp ứng tiến độ bàn giao nhà trong năm 2018. Khách
-                                    hàng có thể thăm quan và giám sát trực tiếp chất lương công trình cũng như thưởng
-                                    ngoạn tầm view tuyệt đẹp ra hai công viên lớn nhất quận Cầu Giấy.</span>
-                            <ul class="product1-conntent-list">
-                                <li class="product1-conntent-item">
-                                    <svg class="svg-inline--fa fa-location-dot" aria-hidden="true" focusable="false"
-                                         data-prefix="fas" data-icon="location-dot" role="img"
-                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                              d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 256c-35.3 0-64-28.7-64-64s28.7-64 64-64s64 28.7 64 64s-28.7 64-64 64z">
-                                        </path>
-                                    </svg><!-- <i class="fa-solid fa-location-dot"></i> Font Awesome fontawesome.com -->
-                                    <span>Số 03 Tôn Thất thuyết</span>
-                                </li>
-                                <li class="product1-conntent-item">
-                                    <svg class="svg-inline--fa fa-building" aria-hidden="true" focusable="false"
-                                         data-prefix="fas" data-icon="building" role="img"
-                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                              d="M48 0C21.5 0 0 21.5 0 48V464c0 26.5 21.5 48 48 48h96V432c0-26.5 21.5-48 48-48s48 21.5 48 48v80h96c26.5 0 48-21.5 48-48V48c0-26.5-21.5-48-48-48H48zM64 240c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V240zm112-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V240c0-8.8 7.2-16 16-16zm80 16c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H272c-8.8 0-16-7.2-16-16V240zM80 96h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16zm80 16c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V112zM272 96h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H272c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16z">
-                                        </path>
-                                    </svg><!-- <i class="fa-solid fa-building"></i> Font Awesome fontawesome.com -->
-                                    <span>Loại BĐS: Chung cư</span>
-                                </li>
-                                <li class="product1-conntent-item">
-                                    <svg class="svg-inline--fa fa-earth-asia" aria-hidden="true" focusable="false"
-                                         data-prefix="fas" data-icon="earth-asia" role="img"
-                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                              d="M51.7 295.1l31.7 6.3c7.9 1.6 16-.9 21.7-6.6l15.4-15.4c11.6-11.6 31.1-8.4 38.4 6.2l9.3 18.5c4.8 9.6 14.6 15.7 25.4 15.7c15.2 0 26.1-14.6 21.7-29.2l-6-19.9c-4.6-15.4 6.9-30.9 23-30.9h2.3c13.4 0 25.9-6.7 33.3-17.8l10.7-16.1c5.6-8.5 5.3-19.6-.8-27.7l-16.1-21.5c-10.3-13.7-3.3-33.5 13.4-37.7l17-4.3c7.5-1.9 13.6-7.2 16.5-14.4l16.4-40.9C303.4 52.1 280.2 48 256 48C141.1 48 48 141.1 48 256c0 13.4 1.3 26.5 3.7 39.1zm407.7 4.6c-3-.3-6-.1-9 .8l-15.8 4.4c-6.7 1.9-13.8-.9-17.5-6.7l-2-3.1c-6-9.4-16.4-15.1-27.6-15.1s-21.6 5.7-27.6 15.1l-6.1 9.5c-1.4 2.2-3.4 4.1-5.7 5.3L312 330.1c-18.1 10.1-25.5 32.4-17 51.3l5.5 12.4c8.6 19.2 30.7 28.5 50.5 21.1l2.6-1c10-3.7 21.3-2.2 29.9 4.1l1.5 1.1c37.2-29.5 64.1-71.4 74.4-119.5zM512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM144.5 348.1c-2.1 8.6 3.1 17.3 11.6 19.4l32 8c8.6 2.1 17.3-3.1 19.4-11.6s-3.1-17.3-11.6-19.4l-32-8c-8.6-2.1-17.3 3.1-19.4 11.6zm92-20c-2.1 8.6 3.1 17.3 11.6 19.4s17.3-3.1 19.4-11.6l8-32c2.1-8.6-3.1-17.3-11.6-19.4s-17.3 3.1-19.4 11.6l-8 32zM343.2 113.7c-7.9-4-17.5-.7-21.5 7.2l-16 32c-4 7.9-.7 17.5 7.2 21.5s17.5 .7 21.5-7.2l16-32c4-7.9 .7-17.5-7.2-21.5z">
-                                        </path>
-                                    </svg><!-- <i class="fa-solid fa-earth-asia"></i> Font Awesome fontawesome.com -->
-                                    <span>Diện tích: 78m2 - 146m2</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="product1-footer">
-                            <span class="product1-footer-cost">2,5 Tỷ</span>
-                            <button class="product1-footer-detail"><a href="./ChiTiet.html" style="color:#fff">Xem
-                                chi
-                                tiết</a></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-4">
-                    <div class="product1 vip">
-                        <div class="product1-image new"></div>
-
-                        <div class="product1-conntent">
-                            <div class="product1-conntent-header">
-                                <a href="">Căn hộ chung cư tại Sky Park Residence</a>
-                            </div>
-                            <span class="product1-conntent-title">Dự án Sky Park Residence số 3 Tôn Thất Thuyết đang
-                                    trong quá trình hoàn thiện để đáp ứng tiến độ bàn giao nhà trong năm 2018. Khách
-                                    hàng có thể thăm quan và giám sát trực tiếp chất lương công trình cũng như thưởng
-                                    ngoạn tầm view tuyệt đẹp ra hai công viên lớn nhất quận Cầu Giấy.</span>
-                            <ul class="product1-conntent-list">
-                                <li class="product1-conntent-item">
-                                    <svg class="svg-inline--fa fa-location-dot" aria-hidden="true" focusable="false"
-                                         data-prefix="fas" data-icon="location-dot" role="img"
-                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                              d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 256c-35.3 0-64-28.7-64-64s28.7-64 64-64s64 28.7 64 64s-28.7 64-64 64z">
-                                        </path>
-                                    </svg><!-- <i class="fa-solid fa-location-dot"></i> Font Awesome fontawesome.com -->
-                                    <span>Số 03 Tôn Thất thuyết</span>
-                                </li>
-                                <li class="product1-conntent-item">
-                                    <svg class="svg-inline--fa fa-building" aria-hidden="true" focusable="false"
-                                         data-prefix="fas" data-icon="building" role="img"
-                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                              d="M48 0C21.5 0 0 21.5 0 48V464c0 26.5 21.5 48 48 48h96V432c0-26.5 21.5-48 48-48s48 21.5 48 48v80h96c26.5 0 48-21.5 48-48V48c0-26.5-21.5-48-48-48H48zM64 240c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V240zm112-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V240c0-8.8 7.2-16 16-16zm80 16c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H272c-8.8 0-16-7.2-16-16V240zM80 96h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16zm80 16c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V112zM272 96h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H272c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16z">
-                                        </path>
-                                    </svg><!-- <i class="fa-solid fa-building"></i> Font Awesome fontawesome.com -->
-                                    <span>Loại BĐS: Chung cư</span>
-                                </li>
-                                <li class="product1-conntent-item">
-                                    <svg class="svg-inline--fa fa-earth-asia" aria-hidden="true" focusable="false"
-                                         data-prefix="fas" data-icon="earth-asia" role="img"
-                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                              d="M51.7 295.1l31.7 6.3c7.9 1.6 16-.9 21.7-6.6l15.4-15.4c11.6-11.6 31.1-8.4 38.4 6.2l9.3 18.5c4.8 9.6 14.6 15.7 25.4 15.7c15.2 0 26.1-14.6 21.7-29.2l-6-19.9c-4.6-15.4 6.9-30.9 23-30.9h2.3c13.4 0 25.9-6.7 33.3-17.8l10.7-16.1c5.6-8.5 5.3-19.6-.8-27.7l-16.1-21.5c-10.3-13.7-3.3-33.5 13.4-37.7l17-4.3c7.5-1.9 13.6-7.2 16.5-14.4l16.4-40.9C303.4 52.1 280.2 48 256 48C141.1 48 48 141.1 48 256c0 13.4 1.3 26.5 3.7 39.1zm407.7 4.6c-3-.3-6-.1-9 .8l-15.8 4.4c-6.7 1.9-13.8-.9-17.5-6.7l-2-3.1c-6-9.4-16.4-15.1-27.6-15.1s-21.6 5.7-27.6 15.1l-6.1 9.5c-1.4 2.2-3.4 4.1-5.7 5.3L312 330.1c-18.1 10.1-25.5 32.4-17 51.3l5.5 12.4c8.6 19.2 30.7 28.5 50.5 21.1l2.6-1c10-3.7 21.3-2.2 29.9 4.1l1.5 1.1c37.2-29.5 64.1-71.4 74.4-119.5zM512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM144.5 348.1c-2.1 8.6 3.1 17.3 11.6 19.4l32 8c8.6 2.1 17.3-3.1 19.4-11.6s-3.1-17.3-11.6-19.4l-32-8c-8.6-2.1-17.3 3.1-19.4 11.6zm92-20c-2.1 8.6 3.1 17.3 11.6 19.4s17.3-3.1 19.4-11.6l8-32c2.1-8.6-3.1-17.3-11.6-19.4s-17.3 3.1-19.4 11.6l-8 32zM343.2 113.7c-7.9-4-17.5-.7-21.5 7.2l-16 32c-4 7.9-.7 17.5 7.2 21.5s17.5 .7 21.5-7.2l16-32c4-7.9 .7-17.5-7.2-21.5z">
-                                        </path>
-                                    </svg><!-- <i class="fa-solid fa-earth-asia"></i> Font Awesome fontawesome.com -->
-                                    <span>Diện tích: 78m2 - 146m2</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="product1-footer">
-                            <span class="product1-footer-cost">2,5 Tỷ</span>
-                            <button class="product1-footer-detail"><a href="./ChiTiet.html" style="color:#fff">Xem
-                                chi
-                                tiết</a></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-4">
-                    <div class="product1 vip">
-                        <div class="product1-image new"></div>
-
-                        <div class="product1-conntent">
-                            <div class="product1-conntent-header">
-                                <a href="">Căn hộ chung cư tại Sky Park Residence</a>
-                            </div>
-                            <span class="product1-conntent-title">Dự án Sky Park Residence số 3 Tôn Thất Thuyết đang
-                                    trong quá trình hoàn thiện để đáp ứng tiến độ bàn giao nhà trong năm 2018. Khách
-                                    hàng có thể thăm quan và giám sát trực tiếp chất lương công trình cũng như thưởng
-                                    ngoạn tầm view tuyệt đẹp ra hai công viên lớn nhất quận Cầu Giấy.</span>
-                            <ul class="product1-conntent-list">
-                                <li class="product1-conntent-item">
-                                    <svg class="svg-inline--fa fa-location-dot" aria-hidden="true" focusable="false"
-                                         data-prefix="fas" data-icon="location-dot" role="img"
-                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                              d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 256c-35.3 0-64-28.7-64-64s28.7-64 64-64s64 28.7 64 64s-28.7 64-64 64z">
-                                        </path>
-                                    </svg><!-- <i class="fa-solid fa-location-dot"></i> Font Awesome fontawesome.com -->
-                                    <span>Số 03 Tôn Thất thuyết</span>
-                                </li>
-                                <li class="product1-conntent-item">
-                                    <svg class="svg-inline--fa fa-building" aria-hidden="true" focusable="false"
-                                         data-prefix="fas" data-icon="building" role="img"
-                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                              d="M48 0C21.5 0 0 21.5 0 48V464c0 26.5 21.5 48 48 48h96V432c0-26.5 21.5-48 48-48s48 21.5 48 48v80h96c26.5 0 48-21.5 48-48V48c0-26.5-21.5-48-48-48H48zM64 240c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V240zm112-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V240c0-8.8 7.2-16 16-16zm80 16c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H272c-8.8 0-16-7.2-16-16V240zM80 96h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16zm80 16c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V112zM272 96h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H272c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16z">
-                                        </path>
-                                    </svg><!-- <i class="fa-solid fa-building"></i> Font Awesome fontawesome.com -->
-                                    <span>Loại BĐS: Chung cư</span>
-                                </li>
-                                <li class="product1-conntent-item">
-                                    <svg class="svg-inline--fa fa-earth-asia" aria-hidden="true" focusable="false"
-                                         data-prefix="fas" data-icon="earth-asia" role="img"
-                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                              d="M51.7 295.1l31.7 6.3c7.9 1.6 16-.9 21.7-6.6l15.4-15.4c11.6-11.6 31.1-8.4 38.4 6.2l9.3 18.5c4.8 9.6 14.6 15.7 25.4 15.7c15.2 0 26.1-14.6 21.7-29.2l-6-19.9c-4.6-15.4 6.9-30.9 23-30.9h2.3c13.4 0 25.9-6.7 33.3-17.8l10.7-16.1c5.6-8.5 5.3-19.6-.8-27.7l-16.1-21.5c-10.3-13.7-3.3-33.5 13.4-37.7l17-4.3c7.5-1.9 13.6-7.2 16.5-14.4l16.4-40.9C303.4 52.1 280.2 48 256 48C141.1 48 48 141.1 48 256c0 13.4 1.3 26.5 3.7 39.1zm407.7 4.6c-3-.3-6-.1-9 .8l-15.8 4.4c-6.7 1.9-13.8-.9-17.5-6.7l-2-3.1c-6-9.4-16.4-15.1-27.6-15.1s-21.6 5.7-27.6 15.1l-6.1 9.5c-1.4 2.2-3.4 4.1-5.7 5.3L312 330.1c-18.1 10.1-25.5 32.4-17 51.3l5.5 12.4c8.6 19.2 30.7 28.5 50.5 21.1l2.6-1c10-3.7 21.3-2.2 29.9 4.1l1.5 1.1c37.2-29.5 64.1-71.4 74.4-119.5zM512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM144.5 348.1c-2.1 8.6 3.1 17.3 11.6 19.4l32 8c8.6 2.1 17.3-3.1 19.4-11.6s-3.1-17.3-11.6-19.4l-32-8c-8.6-2.1-17.3 3.1-19.4 11.6zm92-20c-2.1 8.6 3.1 17.3 11.6 19.4s17.3-3.1 19.4-11.6l8-32c2.1-8.6-3.1-17.3-11.6-19.4s-17.3 3.1-19.4 11.6l-8 32zM343.2 113.7c-7.9-4-17.5-.7-21.5 7.2l-16 32c-4 7.9-.7 17.5 7.2 21.5s17.5 .7 21.5-7.2l16-32c4-7.9 .7-17.5-7.2-21.5z">
-                                        </path>
-                                    </svg><!-- <i class="fa-solid fa-earth-asia"></i> Font Awesome fontawesome.com -->
-                                    <span>Diện tích: 78m2 - 146m2</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="product1-footer">
-                            <span class="product1-footer-cost">2,5 Tỷ</span>
-                            <button class="product1-footer-detail"><a href="./ChiTiet.html" style="color:#fff">Xem
-                                chi
-                                tiết</a></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-4">
-                    <div class="product1 vip">
-                        <div class="product1-image new"></div>
-
-                        <div class="product1-conntent">
-                            <div class="product1-conntent-header">
-                                <a href="">Căn hộ chung cư tại Sky Park Residence</a>
-                            </div>
-                            <span class="product1-conntent-title">Dự án Sky Park Residence số 3 Tôn Thất Thuyết đang
-                                    trong quá trình hoàn thiện để đáp ứng tiến độ bàn giao nhà trong năm 2018. Khách
-                                    hàng có thể thăm quan và giám sát trực tiếp chất lương công trình cũng như thưởng
-                                    ngoạn tầm view tuyệt đẹp ra hai công viên lớn nhất quận Cầu Giấy.</span>
-                            <ul class="product1-conntent-list">
-                                <li class="product1-conntent-item">
-                                 <i class="fa-solid fa-location-dot"></i>
-                                    <span>Số 03 Tôn Thất thuyết</span>
-                                </li>
-                                <li class="product1-conntent-item">
-                                    <svg class="svg-inline--fa fa-building" aria-hidden="true" focusable="false"
-                                         data-prefix="fas" data-icon="building" role="img"
-                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                              d="M48 0C21.5 0 0 21.5 0 48V464c0 26.5 21.5 48 48 48h96V432c0-26.5 21.5-48 48-48s48 21.5 48 48v80h96c26.5 0 48-21.5 48-48V48c0-26.5-21.5-48-48-48H48zM64 240c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V240zm112-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V240c0-8.8 7.2-16 16-16zm80 16c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H272c-8.8 0-16-7.2-16-16V240zM80 96h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16zm80 16c0-8.8 7.2-16 16-16h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H176c-8.8 0-16-7.2-16-16V112zM272 96h32c8.8 0 16 7.2 16 16v32c0 8.8-7.2 16-16 16H272c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16z">
-                                        </path>
-                                    </svg><!-- <i class="fa-solid fa-building"></i> Font Awesome fontawesome.com -->
-                                    <span>Loại BĐS: Chung cư</span>
-                                </li>
-                                <li class="product1-conntent-item">
-                                    <svg class="svg-inline--fa fa-earth-asia" aria-hidden="true" focusable="false"
-                                         data-prefix="fas" data-icon="earth-asia" role="img"
-                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                              d="M51.7 295.1l31.7 6.3c7.9 1.6 16-.9 21.7-6.6l15.4-15.4c11.6-11.6 31.1-8.4 38.4 6.2l9.3 18.5c4.8 9.6 14.6 15.7 25.4 15.7c15.2 0 26.1-14.6 21.7-29.2l-6-19.9c-4.6-15.4 6.9-30.9 23-30.9h2.3c13.4 0 25.9-6.7 33.3-17.8l10.7-16.1c5.6-8.5 5.3-19.6-.8-27.7l-16.1-21.5c-10.3-13.7-3.3-33.5 13.4-37.7l17-4.3c7.5-1.9 13.6-7.2 16.5-14.4l16.4-40.9C303.4 52.1 280.2 48 256 48C141.1 48 48 141.1 48 256c0 13.4 1.3 26.5 3.7 39.1zm407.7 4.6c-3-.3-6-.1-9 .8l-15.8 4.4c-6.7 1.9-13.8-.9-17.5-6.7l-2-3.1c-6-9.4-16.4-15.1-27.6-15.1s-21.6 5.7-27.6 15.1l-6.1 9.5c-1.4 2.2-3.4 4.1-5.7 5.3L312 330.1c-18.1 10.1-25.5 32.4-17 51.3l5.5 12.4c8.6 19.2 30.7 28.5 50.5 21.1l2.6-1c10-3.7 21.3-2.2 29.9 4.1l1.5 1.1c37.2-29.5 64.1-71.4 74.4-119.5zM512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM144.5 348.1c-2.1 8.6 3.1 17.3 11.6 19.4l32 8c8.6 2.1 17.3-3.1 19.4-11.6s-3.1-17.3-11.6-19.4l-32-8c-8.6-2.1-17.3 3.1-19.4 11.6zm92-20c-2.1 8.6 3.1 17.3 11.6 19.4s17.3-3.1 19.4-11.6l8-32c2.1-8.6-3.1-17.3-11.6-19.4s-17.3 3.1-19.4 11.6l-8 32zM343.2 113.7c-7.9-4-17.5-.7-21.5 7.2l-16 32c-4 7.9-.7 17.5 7.2 21.5s17.5 .7 21.5-7.2l16-32c4-7.9 .7-17.5-7.2-21.5z">
-                                        </path>
-                                    </svg><!-- <i class="fa-solid fa-earth-asia"></i> Font Awesome fontawesome.com -->
-                                    <span>Diện tích: 78m2 - 146m2</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="product1-footer">
-                            <span class="product1-footer-cost">2,5 Tỷ</span>
-                            <button class="product1-footer-detail"><a href="./ChiTiet.html" style="color:#fff">Xem
-                                chi
-                                tiết</a></button>
-                        </div>
-                    </div>
-                </div>
+                </c:forEach>
             </div>
         </div>
 
@@ -426,12 +133,10 @@
             <div class="container">
                 <div class="top-footer text-center mt-0">
                     <div class="logo logo-footer pt-5">
-                        <a href="./ViewHome.html"><img src="https://bizweb.dktcdn.net/100/328/362/themes/894751/assets/logo_footer.png?1676257083798"
+                        <a href="/trang-chu"><img src="https://bizweb.dktcdn.net/100/328/362/themes/894751/assets/logo_footer.png?1676257083798"
                                                        alt="logo-footer"></a>
-                        <p class="desc-logo-footer mt-3">Với hơn 10 năm kinh nghiệm, SkyLand tự hào là sàn
-                            mua
-                            bán, giao dịch và quảng cáo
-                            bất động sản hàng đầu tại Việt Nam</p>
+                        <p class="desc-logo-footer mt-3">With over 10 years of experience, SkyLand is proud to be a
+                            leading real estate brokerage, transaction, and marketing platform.</p>
                         <div class="item-footer mt-5">
                             <div class="row">
                                 <div class="col-12 col-md-4 text-center">
@@ -439,8 +144,8 @@
                                         <img src="https://bizweb.dktcdn.net/100/328/362/themes/894751/assets/place_maps.png?1676257083798" alt="">
                                     </div>
                                     <div class="content-center-footer">
-                                        <p class="mb-1 mt-3">Trụ sở chính</p>
-                                        <p class="desc-footer">Số 46 Man Thiện, TP Thủ Đức, TP HCM</p>
+                                        <p class="mb-1 mt-3">Headquarters</p>
+                                        <p class="desc-footer">Plot 46, Cyber Hub Road, DLF Phase 2, Gurugram, Haryana</p>
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-4 text-center">
@@ -449,7 +154,7 @@
                                     </div>
                                     <div class="content-center-footer">
                                         <p class="mb-1 mt-3">Hotline</p>
-                                        <p class="desc-footer"><a class="a-text" href="#">098828</a></p>
+                                        <p class="desc-footer"><a class="a-text" href="#">+91 98110 12345</a></p>
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-4 text-center">
@@ -458,7 +163,7 @@
                                     </div>
                                     <div class="content-center-footer">
                                         <p class="mb-1 mt-3">Email</p>
-                                        <p class="desc-footer"><a class="a-text" href="#">vsh@gmail.com</a>
+                                        <p class="desc-footer"><a class="a-text" href="#">contact@skylandindia.in</a>
                                         </p>
                                     </div>
                                 </div>
@@ -472,51 +177,43 @@
                 <div class="bottom-footer">
                     <div class="row">
                         <div class="col-12 col-md-3">
-                            <h4 class="title-item-bottom-footer">Thông tin công ty</h4>
-                            <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="">Trang
-                                chủ</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Giới thiệu</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Dự án bất động
-                                sản</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Tin tức</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Liên hệ</a></p>
+                            <h4 class="title-item-bottom-footer">Company Information</h4>
+                            <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="/trang-chu">Home</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/gioi-thieu">About</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/san-pham">Real Estate Projects</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/tin-tuc">News</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/lien-he">Contact</a></p>
                         </div>
                         <div class="col-12 col-md-3">
-                            <h4 class="title-item-bottom-footer">Chính sách hoạt động</h4>
-                            <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="">Trang
-                                chủ</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Giới thiệu</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Dự án bất động
-                                sản</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Tin tức</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Liên hệ</a></p>
+                            <h4 class="title-item-bottom-footer">Operating Policies</h4>
+                            <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="/trang-chu">Home</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/gioi-thieu">About</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/san-pham">Real Estate Projects</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/tin-tuc">News</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/lien-he">Contact</a></p>
                         </div>
                         <div class="col-12 col-md-3">
-                            <h4 class="title-item-bottom-footer">Hỗ trợ khách hàng</h4>
-                            <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="">Trang
-                                chủ</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Giới thiệu</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Dự án bất động
-                                sản</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Tin tức</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Liên hệ</a></p>
+                            <h4 class="title-item-bottom-footer">Customer Support</h4>
+                            <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="/trang-chu">Home</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/gioi-thieu">About</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/san-pham">Real Estate Projects</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/tin-tuc">News</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/lien-he">Contact</a></p>
                         </div>
                         <div class="col-12 col-md-3">
-                            <h4 class="title-item-bottom-footer">Kết nối với chúng tôi</h4>
-                            <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="">Trang
-                                chủ</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Giới thiệu</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Dự án bất động
-                                sản</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Tin tức</a></p>
-                            <p class="desc-item-bottom-footer"><a class="a-text" href="">Liên hệ</a></p>
+                            <h4 class="title-item-bottom-footer">Connect With Us</h4>
+                            <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="/trang-chu">Home</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/gioi-thieu">About</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/san-pham">Real Estate Projects</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/tin-tuc">News</a></p>
+                            <p class="desc-item-bottom-footer"><a class="a-text" href="/lien-he">Contact</a></p>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="bottom-footer-2">
-                <div class="text-center desc-bottom-footer-2">@ Bản quyền thuộc về Happy Team |
-                    Cung cấp bởi <a class="a-text group-name" href="#">HappyTeam</a></div>
+                <div class="text-center desc-bottom-footer-2">&copy; Copyright EstateCRM |
+                    Powered by <a class="a-text group-name" href="#">EstateCRM</a></div>
             </div>
         </footer>
     </div>

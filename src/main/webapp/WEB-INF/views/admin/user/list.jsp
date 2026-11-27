@@ -102,8 +102,7 @@
                                             <a flag="info"
                                                class="dt-button buttons-colvis btn btn-white btn-primary btn-bold"
                                                data-toggle="tooltip"
-                                                <%--title='<spring:message code="label.user.add"/>'--%>
-                                               title="Thêm người dùng"
+                                               title="Add User"
                                                href='<c:url value="/admin/user-edit"/>'>
 															<span>
 																<i class="fa fa-plus-circle bigger-110 purple"></i>
@@ -112,7 +111,7 @@
                                             <button id="btnDelete" type="button" disabled
                                                     class="dt-button buttons-html5 btn btn-white btn-primary btn-bold"
                                                     data-toggle="tooltip"
-                                                    title="Xóa bài viết" onclick="warningBeforeDelete()">
+                                                    title="Delete Users" onclick="warningBeforeDelete()">
 															<span>
 																<i class="fa fa-trash-o bigger-110 pink"></i>
 															</span>

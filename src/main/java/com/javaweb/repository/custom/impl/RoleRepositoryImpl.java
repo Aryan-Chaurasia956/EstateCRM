@@ -23,9 +23,11 @@ public class RoleRepositoryImpl implements RoleRepository {
 
 	@Override
 	public RoleEntity findOneByCode(String code) {
-		String sql = "select * FROM role as r where r.code = '" + code + "'";
+		String sql = "select * FROM role as r where r.code = :code";
 		Query query = entityManager.createNativeQuery(sql, RoleEntity.class);
-		return (RoleEntity) query.getSingleResult();
+		query.setParameter("code", code);
+		List<RoleEntity> results = query.getResultList();
+		return results.isEmpty() ? null : results.get(0);
 	}
 
 	@Override
@@ -77,7 +79,11 @@ public class RoleRepositoryImpl implements RoleRepository {
 
 	@Override
 	public <S extends RoleEntity> S save(S entity) {
-		return null;
+		if (entity.getId() == null) {
+			entityManager.persist(entity);
+			return entity;
+		}
+		return entityManager.merge(entity);
 	}
 
 	@Override

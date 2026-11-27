@@ -113,19 +113,19 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="col-xs-3" for="district">District</label>
+                            <label class="col-xs-3" for="district">City / District</label>
                             <form:select path="district" cssClass="col-xs-5 form-control">
-                                <form:option value="">--Select District--</form:option>
+                                <form:option value="">--Select City / District--</form:option>
                                 <form:options items="${districts}"/>
                             </form:select>
                         </div>
 
                         <div class="form-group">
-                            <label class="col-xs-3" for="ward">Ward</label>
+                            <label class="col-xs-3" for="ward">Locality / Area</label>
                             <form:input cssClass="col-xs-5 form-control"
                                         type="text"
                                         path="ward"
-                                        placeholder="Ward"/>
+                                        placeholder="Locality / Area"/>
                         </div>
 
                         <div class="form-group">
@@ -342,7 +342,7 @@
         });
         data["typeCode"] = type;
         if (data["name"] == "") {
-            alert("Vui lòng điền tên tòa nhà cũng như thông tin cần thiết !");
+            alert("Please enter the building name and required information!");
         }
         else {
             $.ajax({
@@ -351,7 +351,7 @@
                 data: JSON.stringify(data),
                 contentType: "application/json",
                 success: (response) => {
-                    alert("Thêm/Sửa tòa nhà thành công!");
+                    alert("Building saved successfully!");
                     window.location.href = "/admin/building-list";
                 },
                 error: (response) => {

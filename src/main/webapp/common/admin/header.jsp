@@ -33,14 +33,14 @@
                             <a href="<c:url value="/admin/profile-password"/>">
                                 <i class="ace-icon fa fa-key"></i>
                                 <%--<spring:message code="label.password.change"/>--%>
-                                Change Pasword
+                                Change Password
                             </a>
                         </li>
                         <li class="divider"></li>
                         <li>
                             <a href="<c:url value='/logout'/>">
                                 <i class="ace-icon fa fa-power-off"></i>
-                                Exit
+                                Logout
                             </a>
                         </li>
                     </ul>

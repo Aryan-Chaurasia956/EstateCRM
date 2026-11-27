@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<title><dec:title default="Trang chủ" /></title>
+	<title><dec:title default="Home" /></title>
     <link rel="stylesheet" href="<c:url value='/admin/assets/css/bootstrap.min.css'/>" />
     <link rel="stylesheet" href="<c:url value='/admin/assets/css/ace.min.css'/>" class="ace-main-stylesheet" id="main-ace-style" />
     <script type='text/javascript' src="<c:url value='/admin/assets/js/ace-extra.min.js'/>"></script>
@@ -65,12 +65,12 @@
 	<script type="text/javascript">
         function showAlertBeforeDelete(callback) {
             swal({
-                title: "Xác nhận xóa",
-                text: "Bạn có chắc chắn xóa những dòng đã chọn",
+                title: "Confirm Delete",
+                text: "Are you sure you want to delete the selected rows?",
                 type: "warning",
                 showCancelButton: true,
-                confirmButtonText: "Xác nhận",
-                cancelButtonText: "Hủy bỏ",
+                confirmButtonText: "Confirm",
+                cancelButtonText: "Cancel",
                 confirmButtonClass: "btn btn-success",
                 cancelButtonClass: "btn btn-danger"
             }).then(function (res) {

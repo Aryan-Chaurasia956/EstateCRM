@@ -69,15 +69,15 @@
                                     </div>
                                     <div class="row form-group">
                                         <div class="col-xs-2">
-                                            <label for="district">District</label>
+                                            <label for="district">City / District</label>
                                             <form:select path="district" cssClass="form-control">
-                                                <form:option value="">--Select District--</form:option>
+                                                <form:option value="">--Select City / District--</form:option>
                                                 <form:options items="${districts}"/>
                                             </form:select>
                                         </div>
                                         <div class="col-xs-5">
-                                            <label for="ward">Ward</label>
-                                            <form:input path="ward" placeholder="Ward" cssClass="form-control"/>
+                                            <label for="ward">Locality / Area</label>
+                                            <form:input path="ward" placeholder="Locality / Area" cssClass="form-control"/>
                                         </div>
                                         <div class="col-xs-5">
                                             <label for="street">Street</label>
@@ -134,13 +134,15 @@
                                             <form:input path="managerPhone" placeholder="Manager Phone"
                                                         cssClass="form-control"/>
                                         </div>
-                                        <div class="col-xs-4">
-                                            <label for="staffId">Name Of Staff</label>
-                                            <form:select path="staffId" cssClass="form-control">
-                                                <form:option value="">--Select Staff--</form:option>
-                                                <form:options items="${staffs}"/>
-                                            </form:select>
-                                        </div>
+                                        <security:authorize access="hasAnyRole('ADMIN','MANAGER')">
+                                            <div class="col-xs-4">
+                                                <label for="staffId">Name Of Staff</label>
+                                                <form:select path="staffId" cssClass="form-control">
+                                                    <form:option value="">--Select Staff--</form:option>
+                                                    <form:options items="${staffs}"/>
+                                                </form:select>
+                                            </div>
+                                        </security:authorize>
                                     </div>
                                     <div class="row form-group">
                                         <form:checkboxes items="${types}" path="typeCode"
@@ -235,19 +237,19 @@
                                             <div class="hidden-sm hidden-xs btn-group">
                                                 <security:authorize access="hasRole('ADMIN')">
                                                     <button onclick="assignBuilding(${building.id})"
-                                                            class="btn btn-xs btn-success" title="Giao tòa nhà">
+                                                            class="btn btn-xs btn-success" title="Assign Building">
                                                         <i class="ace-icon fa fa-check bigger-120"></i>
                                                     </button>
                                                 </security:authorize>
 
                                                 <a href="/admin/building-edit-${building.id}"
                                                    class="btn btn-xs btn-info"
-                                                   title="Sửa tòa nhà">
+                                                   title="Edit Building">
                                                     <i class="ace-icon fa fa-pencil bigger-120"></i>
                                                 </a>
                                                 <security:authorize access="hasRole('ADMIN')">
                                                     <button onclick="deleteBuilding(${building.id})"
-                                                            class="btn btn-xs btn-danger" title="Xóa tòa nhà">
+                                                            class="btn btn-xs btn-danger" title="Delete Building">
                                                         <i class="ace-icon fa fa-trash-o bigger-120"></i>
                                                     </button>
                                                 </security:authorize>
@@ -273,15 +275,15 @@
         <div class="modal-content">
             <div class="modal-header center">
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h4 class="modal-title">Danh sách nhân viên</h4>
+                <h4 class="modal-title">Staff List</h4>
             </div>
             <div class="modal-body">
                 <table id="assign-table"
                        class="table table-striped table-bordered table-hover dataTable no-footer DTTT_selectable"
                        role="grid" aria-describedby="dynamic-table_info">
                     <thead>
-                    <th class="center">Chọn</th>
-                    <th class="center">Tên nhân viên</th>
+                    <th class="center">Select</th>
+                    <th class="center">Staff Name</th>
                     </thead>
                     <tbody>
 
@@ -289,9 +291,7 @@
                 </table>
             </div>
             <div class="modal-footer">
-                <button id="btnAssign" type="button" class="btn btn-success">Giao tòa
-                    nhà
-                </button>
+                <button id="btnAssign" type="button" class="btn btn-success">Assign Building</button>
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
             </div>
         </div>
@@ -341,10 +341,10 @@
             return $(this).val();
         }).get();
         if (ids.length === 0) {
-            alert("Vui lòng chọn ít nhất một tòa nhà để xóa!");
+            alert("Please select at least one building to delete!");
             return;
         }
-        if (!confirm("Bạn có chắc là muốn xóa các tòa nhà này?")) {
+        if (!confirm("Are you sure you want to delete the selected buildings?")) {
             return;
         }
         $.ajax({
@@ -353,7 +353,7 @@
             data: JSON.stringify(ids),
             contentType: "application/json",
             success: (response) => {
-                alert("Xóa tòa nhà thành công.");
+                alert("Buildings deleted successfully.");
                 window.location.href = "/admin/building-list";
             },
             error: (response) => {
@@ -364,7 +364,7 @@
 
     function deleteBuilding(buildingId) {
         let ids = [buildingId];
-        if (!confirm("Bạn có chắc là muốn xóa tòa nhà này?")) {
+        if (!confirm("Are you sure you want to delete this building?")) {
             return;
         }
         $.ajax({
@@ -373,7 +373,7 @@
             data: JSON.stringify(ids),
             contentType: "application/json",
             success: (response) => {
-                alert("Xóa tòa nhà thành công.");
+                alert("Building deleted successfully.");
                 window.location.href = "/admin/building-list";
             },
             error: (response) => {
@@ -400,7 +400,7 @@
             data: JSON.stringify(data),
             contentType: "application/json",
             success: (response) => {
-                alert("Giao tòa nhà thành công!");
+                alert("Building assigned successfully!");
                 $('#assignmentBuildingModal').modal('hide');
             },
             error: (response) => {

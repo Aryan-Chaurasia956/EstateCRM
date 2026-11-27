@@ -41,7 +41,12 @@ public class CustomerAPI {
     @PostMapping("/service")
     public void addOrUpdateServiceDemand(@RequestBody CustomerDTO customerDTO) {
         CustomerDTO existingCustomer = customerService.getCustomerById(customerDTO.getId());
-        existingCustomer.setDemand(customerDTO.getDemand());
+        if (customerDTO.getDemand() != null && !customerDTO.getDemand().trim().isEmpty()) {
+            existingCustomer.setDemand(customerDTO.getDemand());
+        }
+        if (customerDTO.getStatus() != null && !customerDTO.getStatus().trim().isEmpty()) {
+            existingCustomer.setStatus(customerDTO.getStatus());
+        }
         customerService.addOrUpdateCustomer(existingCustomer);
     }
 }

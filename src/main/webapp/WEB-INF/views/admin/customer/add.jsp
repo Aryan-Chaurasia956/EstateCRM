@@ -134,7 +134,14 @@
 
                         <div class="form-group">
                             <label class="col-xs-4" for="status">Status</label>
-                            <form:input cssClass="col-xs-8 form-control" placeholder="Status" path="status"/>
+                            <form:input cssClass="col-xs-8 form-control" placeholder="e.g. New, In Progress, Site Visit Scheduled" path="status" list="statusOptions"/>
+                            <datalist id="statusOptions">
+                                <option value="New"/>
+                                <option value="In Progress"/>
+                                <option value="Site Visit Scheduled"/>
+                                <option value="Converted / Closed"/>
+                                <option value="Not Interested"/>
+                            </datalist>
                         </div>
 
                         <div class="form-group">
@@ -176,7 +183,7 @@
             data[v.name.toString()] = v.value;
         });
         if (data["fullName"] == "") {
-            alert("Vui lòng điền tên khách hàng cũng như thông tin cần thiết !");
+            alert("Please enter the customer name and required information!");
         }
         else {
             $.ajax({
@@ -185,7 +192,7 @@
                 data: JSON.stringify(data),
                 contentType: "application/json",
                 success: (response) => {
-                    alert("Thêm khách hàng thành công!");
+                    alert("Customer added successfully!");
                     window.location.href = "/admin/customer-list";
                 },
                 error: (response) => {

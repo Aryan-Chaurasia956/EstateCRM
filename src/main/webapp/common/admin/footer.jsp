@@ -6,7 +6,7 @@
     <div class="footer-inner">
         <div class="footer-content">
 					<span class="bigger-120">
-						<span class="blue bolder">Mìxi</span>
+						<span class="blue bolder">EstateCRM</span>
 						Application &copy; 2025-2026
 					</span>
 

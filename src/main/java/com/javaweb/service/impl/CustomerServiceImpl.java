@@ -40,15 +40,26 @@ public class CustomerServiceImpl implements CustomerService {
             throw new MyException("Email or full name is invalid");
         }
         CustomerEntity customerEntity = modelMapper.map(customerDTO, CustomerEntity.class);
+        if (customerEntity.getStatus() == null || customerEntity.getStatus().trim().isEmpty()) {
+            customerEntity.setStatus("New");
+        }
         customerRepository.save(customerEntity);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<CustomerDTO> getCustomerList(CustomerDTO rq) {
         List<CustomerEntity> found = customerRepository.findByFields(rq);
         List<CustomerDTO> result = new ArrayList<>();
-        for  (CustomerEntity customerEntity : found) {
-            result.add(modelMapper.map(customerEntity, CustomerDTO.class));
+        for (CustomerEntity customerEntity : found) {
+            CustomerDTO dto = modelMapper.map(customerEntity, CustomerDTO.class);
+            if (customerEntity.getStaffs() != null && !customerEntity.getStaffs().isEmpty()) {
+                String staffNames = customerEntity.getStaffs().stream()
+                        .map(UserEntity::getFullName)
+                        .collect(java.util.stream.Collectors.joining(", "));
+                dto.setManagementStaff(staffNames);
+            }
+            result.add(dto);
         }
         return result;
     }
@@ -60,8 +71,21 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
+    @Transactional
     public void addOrUpdateCustomer(CustomerDTO customerDTO) {
-        customerRepository.save(modelMapper.map(customerDTO, CustomerEntity.class));
+        CustomerEntity entity = modelMapper.map(customerDTO, CustomerEntity.class);
+        if (customerDTO.getId() != null) {
+            CustomerEntity existing = customerRepository.findById(customerDTO.getId()).orElse(null);
+            if (existing != null) {
+                entity.setStaffs(existing.getStaffs());
+                entity.setIsActive(existing.getIsActive());
+                entity.setCreatedDate(existing.getCreatedDate());
+                entity.setCreatedBy(existing.getCreatedBy());
+            }
+        } else if (entity.getStatus() == null || entity.getStatus().trim().isEmpty()) {
+            entity.setStatus("New");
+        }
+        customerRepository.save(entity);
     }
 
     @Override

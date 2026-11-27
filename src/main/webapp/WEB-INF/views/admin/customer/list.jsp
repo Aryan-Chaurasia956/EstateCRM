@@ -142,7 +142,8 @@
                                     <th>Add By</th>
                                     <th>Date Add</th>
                                     <th>Status</th>
-                                    <th style="width: 100px;">Action</th>
+                                    <th>Assigned Staff</th>
+                                    <th style="width: 115px;">Action</th>
                                 </tr>
                                 </thead>
 
@@ -161,25 +162,47 @@
                                         <td>${customer.demand}</td>
                                         <td>${customer.createdBy}</td>
                                         <td>${customer.createdDate}</td>
-                                        <td>${customer.status}</td>
+                                        <td>
+                                            <c:choose>
+                                                <c:when test="${not empty customer.status}">
+                                                    <span class="label label-info">${customer.status}</span>
+                                                </c:when>
+                                                <c:otherwise>
+                                                    <span class="label label-default">New</span>
+                                                </c:otherwise>
+                                            </c:choose>
+                                        </td>
+                                        <td>
+                                            <c:choose>
+                                                <c:when test="${not empty customer.managementStaff}">
+                                                    <span class="label label-success arrowed-in" title="Assigned to: ${customer.managementStaff}">
+                                                        <i class="ace-icon fa fa-user"></i> ${customer.managementStaff}
+                                                    </span>
+                                                </c:when>
+                                                <c:otherwise>
+                                                    <span class="label label-default">Unassigned</span>
+                                                </c:otherwise>
+                                            </c:choose>
+                                        </td>
                                         <td>
                                             <div class="hidden-sm hidden-xs btn-group">
                                                 <security:authorize access="hasRole('ADMIN')">
                                                     <button onclick="assignCustomer(${customer.id})"
-                                                            class="btn btn-xs btn-success" title="Giao khách hàng">
-                                                        <i class="ace-icon fa fa-check bigger-120"></i>
+                                                            class="btn btn-xs ${not empty customer.managementStaff ? 'btn-warning' : 'btn-success'}"
+                                                            title="${not empty customer.managementStaff ? 'Reassign Staff' : 'Assign Customer'}">
+                                                        <i class="ace-icon fa ${not empty customer.managementStaff ? 'fa-users' : 'fa-check'} bigger-120"></i>
                                                     </button>
                                                 </security:authorize>
 
                                                 <a href="/admin/customer-edit-${customer.id}"
                                                    class="btn btn-xs btn-info"
-                                                   title="Sửa khách hàng">
+                                                   title="Edit Customer">
                                                     <i class="ace-icon fa fa-pencil bigger-120"></i>
                                                 </a>
 
                                                 <security:authorize access="hasRole('ADMIN')">
                                                     <button onclick="deleteCustomer(${customer.id})"
-                                                            class="btn btn-xs btn-danger" title="Xóa khách hàng">
+                                                            class="btn btn-xs btn-danger" title="Delete Customer">
                                                         <i class="ace-icon fa fa-trash-o bigger-120"></i>
                                                     </button>
                                                 </security:authorize>
@@ -204,15 +227,15 @@
         <div class="modal-content">
             <div class="modal-header center">
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h4 class="modal-title">Danh sách nhân viên</h4>
+                <h4 class="modal-title">Staff List</h4>
             </div>
             <div class="modal-body">
                 <table id="assign-table"
                        class="table table-striped table-bordered table-hover dataTable no-footer DTTT_selectable"
                        role="grid" aria-describedby="dynamic-table_info">
                     <thead>
-                    <th class="center">Chọn</th>
-                    <th class="center">Tên nhân viên</th>
+                    <th class="center">Select</th>
+                    <th class="center">Staff Name</th>
                     </thead>
                     <tbody>
 
@@ -220,7 +243,7 @@
                 </table>
             </div>
             <div class="modal-footer">
-                <button id="btnAssign" type="button" class="btn btn-success">Giao khách hàng
+                <button id="btnAssign" type="button" class="btn btn-success">Assign Customer
                 </button>
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
             </div>
@@ -277,8 +300,9 @@
             data: JSON.stringify(data),
             contentType: "application/json",
             success: (response) => {
-                alert("Giao khách hàng thành công!");
+                alert("Customer assigned successfully!");
                 $('#assignmentCustomerModal').modal('hide');
+                location.reload();
             },
             error: (response) => {
                 console.log("FAIL")
@@ -288,7 +312,7 @@
 
     function deleteCustomer(id) {
         let ids = [id];
-        if (!confirm("Bạn có chắc là muốn xóa khách hàng này?")) {
+        if (!confirm("Are you sure you want to delete this customer?")) {
             return;
         }
         $.ajax({
@@ -297,7 +321,7 @@
             data: JSON.stringify(ids),
             contentType: "application/json",
             success: (response) => {
-                alert("Xóa khách hàng thành công.");
+                alert("Customer deleted successfully.");
                 window.location.href = "/admin/customer-list";
             },
             error: (response) => {
@@ -313,10 +337,10 @@
             return $(this).val();
         }).get();
         if (ids.length === 0) {
-            alert("Vui lòng chọn ít nhất một khách hàng để xóa!");
+            alert("Please select at least one customer to delete!");
             return;
         }
-        if (!confirm("Bạn có chắc là muốn xóa các khách hàng này?")) {
+        if (!confirm("Are you sure you want to delete the selected customers?")) {
             return;
         }
         $.ajax({
@@ -325,7 +349,7 @@
             data: JSON.stringify(ids),
             contentType: "application/json",
             success: (response) => {
-                alert("Xóa khách hàng thành công.");
+                alert("Customers deleted successfully.");
                 window.location.href = "/admin/customer-list";
             },
             error: (response) => {

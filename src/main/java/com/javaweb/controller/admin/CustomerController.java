@@ -1,6 +1,8 @@
 package com.javaweb.controller.admin;
 
+import com.javaweb.constant.SystemConstant;
 import com.javaweb.model.dto.CustomerDTO;
+import com.javaweb.security.utils.SecurityUtils;
 import com.javaweb.service.CustomerService;
 import com.javaweb.service.IUserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +21,9 @@ public class CustomerController {
     @GetMapping(value="/admin/customer-list")
     public ModelAndView customerList(@ModelAttribute("modelSearchCus") CustomerDTO customerDTO) {
         ModelAndView mav = new ModelAndView("/admin/customer/list");
+        if (SecurityUtils.getAuthorities().contains(SystemConstant.STAFF_ROLE)) {
+            customerDTO.setManagementStaff(String.valueOf(SecurityUtils.getPrincipal().getId()));
+        }
         mav.addObject("modelSearchCus", customerDTO);
         mav.addObject("staffs",  userService.getAllStaff());
         mav.addObject("modelResponseCus", customerService.getCustomerList(customerDTO));

@@ -134,7 +134,14 @@
 
                         <div class="form-group">
                             <label class="col-xs-4" for="status">Status</label>
-                            <form:input cssClass="col-xs-8 form-control" placeholder="Status" path="status"/>
+                            <form:input cssClass="col-xs-8 form-control" placeholder="e.g. New, In Progress, Site Visit Scheduled, Closed" path="status" list="statusOptions"/>
+                            <datalist id="statusOptions">
+                                <option value="New"/>
+                                <option value="In Progress"/>
+                                <option value="Site Visit Scheduled"/>
+                                <option value="Converted / Closed"/>
+                                <option value="Not Interested"/>
+                            </datalist>
                         </div>
 
                         <div class="form-group">
@@ -217,24 +224,28 @@
         <div class="modal-content">
             <div class="modal-header center">
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h4 class="modal-title">Sửa demand</h4>
+                <h4 class="modal-title">Edit Demand</h4>
             </div>
             <div class="modal-body">
                 <form id="formAddService">
                     <div class="form-group">
                         <label for="newDemand"><b>Transactional Detail (Demand):</b></label>
                         <textarea class="form-control" id="newDemand" name="demand" rows="4"
-                                  placeholder="Nhập chi tiết yêu cầu..."></textarea>
+                                  placeholder="Enter transactional details...">${modelEditCus.demand}</textarea>
                     </div>
-                    <!-- Ẩn customerId để gắn service này cho đúng khách hàng -->
+                    <div class="form-group">
+                        <label for="newStatus"><b>Lead Status:</b></label>
+                        <input type="text" class="form-control" id="newStatus" name="status" value="${modelEditCus.status}"
+                               placeholder="e.g. New, In Progress, Site Visit Scheduled, Closed" list="statusOptions"/>
+                    </div>
                     <input type="hidden" name="id" value="${modelEditCus.id}"/>
                 </form>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-info" id="btnSaveService">
-                    <i class="ace-icon fa fa-check bigger-110"></i> Sửa
+                    <i class="ace-icon fa fa-check bigger-110"></i> Save
                 </button>
-                <button type="button" class="btn btn-default" data-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
             </div>
         </div>
     </div>
@@ -254,15 +265,15 @@
             data[v.name.toString()] = v.value;
         });
         if (data["fullName"] == "") {
-            alert("Vui lòng điền tên khách hàng cũng như thông tin cần thiết !");
+            alert("Please enter the customer name and required information!");
         } else {
             $.ajax({
                 type: "POST",
-                url: "/api/customer/service",
+                url: "/api/customer",
                 data: JSON.stringify(data),
                 contentType: "application/json",
                 success: (response) => {
-                    alert("Sửa khách hàng thành công!");
+                    alert("Customer updated successfully!");
                     window.location.href = "/admin/customer-list";
                 },
                 error: (response) => {
@@ -273,7 +284,6 @@
         }
     }
 
-    // Xử lý Add Service (Demand) qua Modal
     $("#btnSaveService").click((e) => {
         e.preventDefault();
         let data = {};
@@ -283,21 +293,21 @@
         });
 
         if (!data["demand"] || data["demand"].trim() === "") {
-            alert("Vui lòng nhập chi tiết giao dịch (Demand)!");
+            alert("Please enter the transactional detail (Demand)!");
             return;
         }
 
         $.ajax({
             type: "POST",
-            url: "/api/customer/service", // Endpoint thêm mới service của bạn
+            url: "/api/customer/service",
             data: JSON.stringify(data),
             contentType: "application/json",
             success: (response) => {
-                alert("Thêm giao dịch thành công!");
-                location.reload(); // Load lại trang để hiện dòng mới trong bảng
+                alert("Transaction saved successfully!");
+                location.reload();
             },
             error: (response) => {
-                alert("Đã có lỗi xảy ra! Vui lòng thử lại.");
+                alert("An error occurred! Please try again.");
                 console.log(response);
             }
         });

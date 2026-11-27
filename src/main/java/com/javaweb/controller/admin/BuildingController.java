@@ -2,11 +2,13 @@ package com.javaweb.controller.admin;
 
 
 
+import com.javaweb.constant.SystemConstant;
 import com.javaweb.enums.BuildingType;
 import com.javaweb.enums.District;
 import com.javaweb.model.dto.BuildingDTO;
 import com.javaweb.model.request.BuildingSearchRequest;
 import com.javaweb.model.response.BuildingSearchResponse;
+import com.javaweb.security.utils.SecurityUtils;
 import com.javaweb.service.BuildingService;
 import com.javaweb.service.IUserService;
 import org.modelmapper.ModelMapper;
@@ -33,6 +35,9 @@ public class BuildingController {
     @GetMapping(value="/admin/building-list")
     public ModelAndView buildingList(@ModelAttribute("modelSearch") BuildingSearchRequest rq, HttpServletRequest request) {
         ModelAndView modelAndView = new ModelAndView("/admin/building/list");
+        if (SecurityUtils.getAuthorities().contains(SystemConstant.STAFF_ROLE)) {
+            rq.setStaffId(SecurityUtils.getPrincipal().getId());
+        }
         modelAndView.addObject("modelSearch", rq);
         // Xu ly db lay du lieu can thiet cua field tim kiem
         List<BuildingSearchResponse> buildings = buildingService.getBuildings(rq);

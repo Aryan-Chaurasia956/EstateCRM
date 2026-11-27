@@ -5,7 +5,7 @@
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Đăng nhập</title>
+    <title>Login</title>
 </head>
 <body>
 <div class="container">
@@ -24,7 +24,7 @@
             </c:if>
             <c:if test="${param.accessDenied != null}">
                 <div class="alert alert-danger">
-                    You Not authorize
+                    You are not authorized
                 </div>
             </c:if>
             <c:if test="${param.sessionTimeout != null}">
@@ -46,13 +46,13 @@
                                                 <div class="form-outline form-white mb-4">
                                                     <label class="form-label" for="userName">User Name</label>
                                                     <input type="text" class="form-control" id="userName"
-                                                           name="j_username" placeholder="Tên đăng nhập">
+                                                           name="j_username" placeholder="Username">
                                                 </div>
 
                                                 <div class="form-outline form-white mb-4">
                                                     <label class="form-label" for="password">Password</label>
                                                     <input type="password" class="form-control" id="password"
-                                                           name="j_password" placeholder="Mật khẩu">
+                                                           name="j_password" placeholder="Password">
                                                 </div>
 
                                                 <div class="form-check d-flex justify-content-center mb-5">
@@ -66,7 +66,7 @@
                                                 <p class="small mb-2 pb-lg-2"><a class="text-white-50" href="#!">Forgot
                                                     password?</a></p>
 
-                                                <button type="submit" class="btn btn-primary">Đăng nhập</button>
+                                                <button type="submit" class="btn btn-primary">Login</button>
                                             </form>
                                             <div class="d-flex justify-content-center text-center mt-2 pt-1">
                                                 <a href="#!" class="login-extension text-white"><i

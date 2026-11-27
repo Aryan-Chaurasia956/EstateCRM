@@ -5,9 +5,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum BuildingType {
-    TANG_TRET ("Tầng Trệt "),
-    NGUYEN_CAN ("Nguyên Căn "),
-    NOI_THAT ("Nội Thất ");
+    TANG_TRET ("Ground Floor"),
+    NGUYEN_CAN ("Whole Building"),
+    NOI_THAT ("Furnished");
 
     private final String name;
 

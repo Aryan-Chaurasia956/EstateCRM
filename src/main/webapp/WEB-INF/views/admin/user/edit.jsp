@@ -68,6 +68,22 @@
                                 <form:input path="fullName" id="fullName" cssClass="form-control"/>
                             </div>
                         </div>
+                        <c:if test="${empty model.id}">
+                            <div class="space-4"></div>
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label no-padding-right">Email</label>
+                                <div class="col-sm-9">
+                                    <form:input path="email" id="email" cssClass="form-control" placeholder="staff@skylandindia.in"/>
+                                </div>
+                            </div>
+                            <div class="space-4"></div>
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label no-padding-right">Password</label>
+                                <div class="col-sm-9">
+                                    <form:password path="password" id="password" cssClass="form-control" placeholder="Enter initial password (leave blank for default: 123456)"/>
+                                </div>
+                            </div>
+                        </c:if>
                         <div class="space-4"></div>
                         <!--Btn-->
                         <div class="col-sm-12">

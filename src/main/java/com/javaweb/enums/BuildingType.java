@@ -4,9 +4,9 @@ import java.util.Map;
 import java.util.TreeMap;
 
 public enum BuildingType {
-    TANG_TRET("Tầng trệt"),
-    NGUYEN_CAN("Nguyên căn"),
-    NOI_THAT("Nội thất");
+    TANG_TRET("Ground Floor"),
+    NGUYEN_CAN("Whole Building"),
+    NOI_THAT("Furnished");
     BuildingType(String description) {
         this.description = description;
     }

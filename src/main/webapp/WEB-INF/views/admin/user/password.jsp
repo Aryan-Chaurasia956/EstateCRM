@@ -3,7 +3,7 @@
 <c:url var="changePasswordURL" value="/api/user/change-password"/>
 <html>
 <head>
-    <title>Đổi mật khẩu</title>
+    <title>Change Password</title>
 </head>
 <body>
 <div class="main-content">
@@ -18,9 +18,9 @@
             <ul class="breadcrumb">
                 <li>
                     <i class="ace-icon fa fa-home home-icon"></i>
-                    <a href="#">Trang chủ</a>
+                    <a href="#">Home</a>
                 </li>
-                <li class="active">Đổi mật khẩu</li>
+                <li class="active">Change Password</li>
             </ul><!-- /.breadcrumb -->
         </div>
         <div class="page-content">
@@ -39,8 +39,7 @@
                             <div class="space-4"></div>
                             <div class="form-group">
                                 <label class="col-sm-3 control-label no-padding-right">
-                                    <%--<spring:message code="label.password.old"/>--%>
-                                        Mật khẩu cũ
+                                    Old Password
                                 </label>
                                 <div class="col-sm-9">
                                     <input type="password" class="form-control" id="oldPassword" name="oldPassword"/>
@@ -49,8 +48,7 @@
                             <div class="space-4"></div>
                             <div class="form-group">
                                 <label class="col-sm-3 control-label no-padding-right">
-                                    <%--<spring:message code="label.password.new"/>--%>
-                                        Mật khẩu mới
+                                    New Password
                                 </label>
                                 <div class="col-sm-9">
                                     <input type="password" class="form-control" id="newPassword" name="newPassword"/>
@@ -59,8 +57,7 @@
                             <div class="space-4"></div>
                             <div class="form-group">
                                 <label class="col-sm-3 control-label no-padding-right">
-                                    <%--<spring:message code="label.password.repeat"/>--%>
-                                        Nhập lại mật khẩu mới
+                                    Confirm New Password
                                 </label>
                                 <div class="col-sm-9">
                                     <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"/>
@@ -69,7 +66,7 @@
                             <!--Btn-->
                             <div class="col-sm-12">
                                 <label class="col-sm-3 control-label no-padding-right message-info"></label>
-                                <input type="button" class="btn btn-white btn-warning btn-bold" value="Đổi mật khẩu" id="btnChangePassword"/>
+                                <input type="button" class="btn btn-white btn-warning btn-bold" value="Change Password" id="btnChangePassword"/>
                             </div>
                             <!--Btn-->
                             <input type="hidden" value="${model.id}" id="userId"/>
@@ -96,12 +93,12 @@
                     confirmPassword: "required"
                 },
                 messages: {
-                    oldPassword: "Không bỏ trống",
+                    oldPassword: "This field is required",
                     newPassword: {
-                        required: "Không bỏ trống",
-                        minlength: "Mật khẩu tối thiểu 6 kí tự"
+                        required: "This field is required",
+                        minlength: "Password must be at least 6 characters"
                     },
-                    confirmPassword: "Không bỏ trống"
+                    confirmPassword: "This field is required"
                 },
                 submitHandler: function(form) {
                     var formData = $('#formChangePassword').serializeArray();

@@ -3,7 +3,7 @@
 <c:url var="formUrl" value="/api/user"/>
 <html>
 <head>
-    <title>Chỉnh sửa người dùng</title>
+    <title>Edit User</title>
 </head>
 <body>
 <div class="main-content">
@@ -18,9 +18,9 @@
             <ul class="breadcrumb">
                 <li>
                     <i class="ace-icon fa fa-home home-icon"></i>
-                    <a href="#">Trang chủ</a>
+                    <a href="#">Home</a>
                 </li>
-                <li class="active">Chỉnh sửa người dùng</li>
+                <li class="active">Edit User</li>
             </ul><!-- /.breadcrumb -->
         </div>
         <div class="page-content">
@@ -39,8 +39,7 @@
                         <div class="space-4"></div>
                         <div class="form-group">
                             <label class="col-sm-3 control-label no-padding-right">
-                                <%--<spring:message code="label.username"/>--%>
-                                    Tên đăng nhập
+                                Username
                             </label>
                             <div class="col-sm-9">
                                 <form:input path="userName" id="userName" cssClass="form-control" disabled="true"/>
@@ -49,8 +48,7 @@
                         <div class="space-4"></div>
                         <div class="form-group">
                             <label class="col-sm-3 control-label no-padding-right">
-                                <%--<spring:message code="label.fullname"/>--%>
-                                    Tên đầy đủ
+                                Full Name
                             </label>
                             <div class="col-sm-9">
                                 <form:input path="fullName" id="fullName" cssClass="form-control"/>
@@ -60,7 +58,7 @@
                         <div class="col-sm-12">
                                 <label class="col-sm-3 control-label no-padding-right message-info"></label>
                                 <input type="button" class="btn btn-white btn-warning btn-bold"
-                                       value="Cập nhật người dùng" id="btnUpdateUser"/>
+                                       value="Update User" id="btnUpdateUser"/>
                         </div>
                         <!--Btn-->
                         <form:hidden path="id" id="userId"/>

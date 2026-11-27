@@ -8,76 +8,22 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tin tức</title>
+    <title>News</title>
 </head>
 <body>
 <!-- MENU  -->
 <div class="page-wrapper">
-    <%--<header>--%>
-        <%--<div class="p-4">--%>
-            <%--<div class="row navbar">--%>
-                <%--<div class="col-12 col-md-3">--%>
-                    <%--<div class="logo">--%>
-                        <%--<a href="./ViewHome.html">--%>
-                            <%--<img src="https://bizweb.dktcdn.net/100/328/362/themes/894751/assets/logo.png?1676257083798"--%>
-                                 <%--alt="">--%>
-                        <%--</a>--%>
-                    <%--</div>--%>
-                <%--</div>--%>
-                <%--<div class="col-12 col-md-6">--%>
-                    <%--<div class="item-menu">--%>
-                        <%--<div class="nav nav1">--%>
-                            <%--<div class="nav-item p-2">--%>
-                                <%--<a class="nav-item-link" href="/trang-chu">--%>
-                                    <%--<span>Trang chủ</span>--%>
-                                <%--</a>--%>
-                            <%--</div>--%>
-                            <%--<div class="nav-item p-2">--%>
-                                <%--<a href='<c:url value='/gioi-thieu'/>'>--%>
-                                    <%--<span>Giới thiệu</span>--%>
-                                    <%--&lt;%&ndash;<span style="color: var(--primary-color);">Giới thiệu</span>&ndash;%&gt;--%>
-                                <%--</a>--%>
-                            <%--</div>--%>
-                            <%--<div class="nav-item p-2">--%>
-                                <%--&lt;%&ndash;<a class="nav-item-link" href="./Duan.html">&ndash;%&gt;--%>
-                                <%--<a href='<c:url value='/san-pham'/>'>--%>
-                                    <%--<span>Sản phẩm</span>--%>
-                                    <%--&lt;%&ndash;<span style="color: var(--primary-color);">Sản phẩm</span>&ndash;%&gt;--%>
-                                <%--</a>--%>
-                            <%--</div>--%>
-                            <%--<div class="nav-item p-2">--%>
-                                <%--&lt;%&ndash;<a class="nav-item-link" href="./TinTuc.html">&ndash;%&gt;--%>
-                                <%--<a href='<c:url value='/tin-tuc'/>'>--%>
-                                    <%--<span style="color: var(--primary-color);">Tin tức</span>--%>
-                                <%--</a>--%>
-                            <%--</div>--%>
-                            <%--<div class="nav-item p-2">--%>
-                                <%--<a href='<c:url value='/lien-he'/>'>--%>
-                                    <%--<span>Liên hệ</span>--%>
-                                <%--</a>--%>
-                            <%--</div>--%>
-                        <%--</div>--%>
-                    <%--</div>--%>
-                <%--</div>--%>
-                <%--<div class="col-12 col-md-3">--%>
-                    <%--<button class="btn btn-primary px-4">--%>
-                        <%--Liên hệ tư vấn--%>
-                    <%--</button>--%>
-                <%--</div>--%>
-            <%--</div>--%>
-        <%--</div>--%>
-    <%--</header>--%>
     <!-- INTRO  -->
     <div class="intro text-center">
-        <div class="title-page">Tin tức</div>
+        <div class="title-page">News</div>
         <div class="row">
             <div class="col-xs-12 a-left">
                 <ul class="desc-intro">
                     <li class="home">
-                        <a href="./ViewHome.html"><span style="color:#fff">Trang chủ</span></a>
+                        <a href="/trang-chu"><span style="color:#fff">Home</span></a>
                         <span class="mx-1" style="color:#fff"> / </span>
                     </li>
-                    <li class="intro-item"><span>Tin tức</span></li>
+                    <li class="intro-item"><span>News</span></li>
                 </ul>
             </div>
         </div>
@@ -88,23 +34,22 @@
             <div class="row">
                 <div class="col-12 col-md-4">
                     <div class="danhmuc mt-5">
-                        <h2 class="title-h2">Danh mục tin tức</h2>
+                        <h2 class="title-h2">News Categories</h2>
                         <div class="item-danhmuc">
-                            <p class=""><a href="">Trang chủ</a></p>
-                            <p><a href="">Giới thiệu</a></p>
-                            <p><a href="">Dự án bất động sản</a></p>
-                            <p><a href="">Tin tức</a></p>
-                            <p><a href="">Liên hệ</a></p>
+                            <p class=""><a href="/trang-chu">Home</a></p>
+                            <p><a href="/gioi-thieu">About</a></p>
+                            <p><a href="/san-pham">Real Estate Projects</a></p>
+                            <p><a href="/tin-tuc">News</a></p>
+                            <p><a href="/lien-he">Contact</a></p>
                         </div>
-                        <h2 class="title-h2">Tin tức xem nhiều</h2>
+                        <h2 class="title-h2">Most Viewed News</h2>
                         <div class="item-tintuc">
                             <div class="row">
                                 <div class="col-12 col-md-5">
                                     <img src="https://bizweb.dktcdn.net/thumb/large/100/328/362/articles/vinpearl-ha-long-bay-resort-0.jpg?v=1534491225390" alt="">
                                 </div>
                                 <div class="col-12 col-md-7">
-                                    <p class="title-tintuc"><a href="">Xuất hiện căn hộ cao cấp làm mê mẩn giới
-                                        thượng lưu</a>
+                                    <p class="title-tintuc"><a href="">Luxury Apartments Captivating High-End Buyers</a>
                                     </p>
                                 </div>
                             </div>
@@ -114,9 +59,7 @@
                                     <img src="https://bizweb.dktcdn.net/thumb/large/100/328/362/articles/a7.jpg?v=1534491036947" alt="">
                                 </div>
                                 <div class="col-12 col-md-7">
-                                    <p class="title-tintuc"><a href="">Tiếp tục rà soát, đánh giá những bất cập liên
-                                        quan đến
-                                        tích tụ đất đai</a>
+                                    <p class="title-tintuc"><a href="">Reviewing New Urban Land Development Policies</a>
                                     </p>
                                 </div>
                             </div>
@@ -126,9 +69,7 @@
                                     <img src="https://bizweb.dktcdn.net/thumb/large/100/328/362/articles/36-1-kmey.jpg?v=1534490952150" alt="">
                                 </div>
                                 <div class="col-12 col-md-7">
-                                    <p class="title-tintuc"><a href="">Hà Nội phê duyệt chỉ giới đường đỏ tuyến
-                                        đường khu đô
-                                        thị Gia Lâm tới ga Phú Thị</a>
+                                    <p class="title-tintuc"><a href="">New Metro Corridor Approved for Noida &amp; Greater Noida West</a>
                                     </p>
                                 </div>
                             </div>
@@ -138,9 +79,7 @@
                                     <img src="https://bizweb.dktcdn.net/thumb/large/100/328/362/articles/a7.jpg?v=1534491036947" alt="">
                                 </div>
                                 <div class="col-12 col-md-7">
-                                    <p class="title-tintuc"><a href="">Chính sách ưu đãi có một không hai khi đầu tư
-                                        BĐS nghỉ
-                                        dưỡng tại Khánh Hòa</a>
+                                    <p class="title-tintuc"><a href="">Exclusive Incentives for Goa &amp; Alibaug Resort Real Estate</a>
                                     </p>
                                 </div>
                             </div>
@@ -157,27 +96,22 @@
                         <div class="col-12 col-md-5">
                             <div class="content_blog_full">
                                 <h3><a class="title-h3" style="font-size: 20px; font-weight:700;"
-                                       title="Xuất hiện căn hộ cao cấp làm mê mẩn giới thượng lưu"
-                                       href="/xuat-hien-can-ho-cao-cap-lam-me-man-gioi-thuong-luu">Xuất
-                                    hiện căn hộ cao cấp làm mê mẩn giới thượng lưu</a></h3>
+                                       title="Luxury Apartments Captivating High-End Buyers in Mumbai &amp; Bengaluru"
+                                       href="#">Luxury Apartments Captivating High-End Buyers</a></h3>
                                 <span class="time_post f">
-                                        <i style="color: #35BF76" class="fa fa-calendar icon-tintuc"></i>&nbsp;Thứ
-                                        Fri, 17/08/2018
+                                        <i style="color: #35BF76" class="fa fa-calendar icon-tintuc"></i>&nbsp;
+                                        Fri, 17/08/2026
                                     </span>
                                 <span class="time_post">
                                         <i style="color: #35BF76" class="fa fa-comments"
-                                           aria-hidden="true"></i>&nbsp;(2)Bình
-                                        luận</span>
+                                           aria-hidden="true"></i>&nbsp;(2) Comments</span>
                                 <div class="blog-description">
                                     <p class="text3linsearch-btne">
-                                        Venice luôn đứng đầu trong danh sách những thành phố lãng mạn nhất
-                                        không
-                                        chỉ ở Italy mà trên toàn thế giới. Và nói đến Sky89 người ta sẽ liên
-                                        tưởng ngay “siêu phẩm” với thành phố Venice xinh đẹp củ...
+                                        Inspired by Udaipur's iconic waterfront heritage, SkyLand Residency brings
+                                        resort-style luxury living to prime urban neighborhoods in Mumbai and Bengaluru...
                                     </p>
                                     <button class="btn btn-primary px-4">
-                                        <a href="./ChiTiet.html" style="color:#fff">Xem chi
-                                            tiết</a>
+                                        <a href="#" style="color:#fff">Read More</a>
                                     </button>
                                 </div>
                             </div>
@@ -191,21 +125,17 @@
                         </div>
                         <div class="col-12 col-md-8">
                             <h3><a class="title-h3" style="font-size: 20px; font-weight:700;"
-                                   title=" Tiếp tục rà soát, đánh giá những bất cập liên quan đến tích tụ đất đai"
-                                   href="/tiep-tuc-ra-soat-danh-gia-nhung-bat-cap-lien-quan-den-tich-tu-dat-dai">Hà
-                                Nội phê duyệt chỉ giới đường đỏ tuyến đường khu đô thị Gia Lâm tới ga Phú
-                                Thị</a></h3>
-                            <span class="time_post f"><i style="color: #35BF76" class="fa fa-calendar"></i>&nbsp;Thứ
-                                    Fri, 17/08/2018
+                                   title="New Metro Corridor Approved for Noida &amp; Greater Noida West"
+                                   href="#">New Metro Corridor Approved for Noida &amp; Greater Noida West</a></h3>
+                            <span class="time_post f"><i style="color: #35BF76" class="fa fa-calendar"></i>&nbsp;
+                                    Fri, 17/08/2026
                                 </span>
                             <span class="time_post"><i style="color: #35BF76" class="fa fa-comments"
-                                                       aria-hidden="true"></i>&nbsp;(0)Bình
-                                    luận</span>
+                                                       aria-hidden="true"></i>&nbsp;(0) Comments</span>
                             <div class="blog-description">
                                 <p class="text3line">
-                                    Đại biểu Quốc hội Phạm Đình Cúc, Đoàn đại biểu Quốc hội tỉnh Bà Rịa - Vũng Tàu
-                                    chất vấn Phó Thủ tướng Trịnh Đình Dũng: Việc tập trung ruộng đất cùng với quá
-                                    trình cơ cấu lại ngành nông nghiệp để th...
+                                    Metro expansion across Delhi NCR continues to drive commercial and residential property demand
+                                    along major expressways and IT hubs...
                                 </p>
                             </div>
                         </div>
@@ -218,21 +148,17 @@
                         </div>
                         <div class="col-12 col-md-8">
                             <h3><a class="title-h3" style="font-size: 20px; font-weight:700;"
-                                   title=" Tiếp tục rà soát, đánh giá những bất cập liên quan đến tích tụ đất đai"
-                                   href="/tiep-tuc-ra-soat-danh-gia-nhung-bat-cap-lien-quan-den-tich-tu-dat-dai">Chính
-                                sách ưu đãi có một không hai khi đầu tư BĐS nghỉ
-                                dưỡng tại Khánh Hòa</a></h3>
-                            <span class="time_post f"><i style="color: #35BF76" class="fa fa-calendar"></i>&nbsp;Thứ
-                                    Fri, 17/08/2018
+                                   title="Exclusive Incentives for Goa &amp; Alibaug Resort Real Estate"
+                                   href="#">Exclusive Incentives for Goa &amp; Alibaug Resort Real Estate</a></h3>
+                            <span class="time_post f"><i style="color: #35BF76" class="fa fa-calendar"></i>&nbsp;
+                                    Fri, 17/08/2026
                                 </span>
                             <span class="time_post"><i style="color: #35BF76" class="fa fa-comments"
-                                                       aria-hidden="true"></i>&nbsp;(0)Bình
-                                    luận</span>
+                                                       aria-hidden="true"></i>&nbsp;(0) Comments</span>
                             <div class="blog-description">
                                 <p class="text3line">
-                                    Đại biểu Quốc hội Phạm Đình Cúc, Đoàn đại biểu Quốc hội tỉnh Bà Rịa - Vũng Tàu
-                                    chất vấn Phó Thủ tướng Trịnh Đình Dũng: Việc tập trung ruộng đất cùng với quá
-                                    trình cơ cấu lại ngành nông nghiệp để th...
+                                    Coastal holiday-home developments in Goa and Alibaug are offering flexible payment plans and
+                                    attractive rental yields for Indian and NRI investors...
                                 </p>
                             </div>
                         </div>
@@ -245,20 +171,17 @@
                         </div>
                         <div class="col-12 col-md-8">
                             <h3><a class="title-h3" style="font-size: 20px; font-weight:700;"
-                                   title=" Tiếp tục rà soát, đánh giá những bất cập liên quan đến tích tụ đất đai"
-                                   href="/tiep-tuc-ra-soat-danh-gia-nhung-bat-cap-lien-quan-den-tich-tu-dat-dai">Tiếp
-                                tục rà soát, đánh giá những bất cập liên quan đến tích tụ đất đai</a></h3>
-                            <span class="time_post f"><i style="color: #35BF76" class="fa fa-calendar"></i>&nbsp;Thứ
-                                    Fri, 17/08/2018
+                                   title="Reviewing New RERA &amp; Urban Land Development Policies"
+                                   href="#">Reviewing New RERA &amp; Urban Land Development Policies</a></h3>
+                            <span class="time_post f"><i style="color: #35BF76" class="fa fa-calendar"></i>&nbsp;
+                                    Fri, 17/08/2026
                                 </span>
                             <span class="time_post"><i style="color: #35BF76" class="fa fa-comments"
-                                                       aria-hidden="true"></i>&nbsp;(0)Bình
-                                    luận</span>
+                                                       aria-hidden="true"></i>&nbsp;(0) Comments</span>
                             <div class="blog-description">
                                 <p class="text3line">
-                                    Đại biểu Quốc hội Phạm Đình Cúc, Đoàn đại biểu Quốc hội tỉnh Bà Rịa - Vũng Tàu
-                                    chất vấn Phó Thủ tướng Trịnh Đình Dũng: Việc tập trung ruộng đất cùng với quá
-                                    trình cơ cấu lại ngành nông nghiệp để th...
+                                    Updated RERA guidelines aim to streamline urban land-use approvals and increase transparency
+                                    for homebuyers across India...
                                 </p>
                             </div>
                         </div>
@@ -267,7 +190,7 @@
             </div>
         </div>
     </div>
-    <!-- TIEN TRINH  -->
+    <!-- PAGINATION  -->
     <div class="container text-center">
         <div class="shop-pag text-xs-right mt-5">
             <nav class="text-center">
@@ -288,11 +211,9 @@
     <div class="container">
         <div class="top-footer text-center mt-0">
             <div class="logo logo-footer pt-5">
-                <a href="./ViewHome.html"><img src="https://bizweb.dktcdn.net/100/328/362/themes/894751/assets/logo_footer.png?1676257083798" alt="logo-footer"></a>
-                <p class="desc-logo-footer mt-3">Với hơn 10 năm kinh nghiệm, SkyLand tự hào là sàn
-                    mua
-                    bán, giao dịch và quảng cáo
-                    bất động sản hàng đầu tại Việt Nam</p>
+                <a href="/trang-chu"><img src="https://bizweb.dktcdn.net/100/328/362/themes/894751/assets/logo_footer.png?1676257083798" alt="logo-footer"></a>
+                <p class="desc-logo-footer mt-3">With over 10 years of experience, SkyLand is proud to be a
+                    leading real estate brokerage, transaction, and marketing platform.</p>
                 <div class="item-footer mt-5">
                     <div class="row">
                         <div class="col-12 col-md-4 text-center">
@@ -300,8 +221,8 @@
                                 <img src="https://bizweb.dktcdn.net/100/328/362/themes/894751/assets/place_maps.png?1676257083798" alt="">
                             </div>
                             <div class="content-center-footer">
-                                <p class="mb-1 mt-3">Trụ sở chính</p>
-                                <p class="desc-footer">Số 46 Man Thiện, TP Thủ Đức, TP HCM</p>
+                                <p class="mb-1 mt-3">Headquarters</p>
+                                <p class="desc-footer">Plot 46, Cyber Hub Road, DLF Phase 2, Gurugram, Haryana</p>
                             </div>
                         </div>
                         <div class="col-12 col-md-4 text-center">
@@ -310,7 +231,7 @@
                             </div>
                             <div class="content-center-footer">
                                 <p class="mb-1 mt-3">Hotline</p>
-                                <p class="desc-footer"><a class="a-text" href="#">098828</a></p>
+                                <p class="desc-footer"><a class="a-text" href="#">+91 98110 12345</a></p>
                             </div>
                         </div>
                         <div class="col-12 col-md-4 text-center">
@@ -319,7 +240,7 @@
                             </div>
                             <div class="content-center-footer">
                                 <p class="mb-1 mt-3">Email</p>
-                                <p class="desc-footer"><a class="a-text" href="#">vsh@gmail.com</a>
+                                <p class="desc-footer"><a class="a-text" href="#">contact@skylandindia.in</a>
                                 </p>
                             </div>
                         </div>
@@ -333,51 +254,43 @@
         <div class="bottom-footer">
             <div class="row">
                 <div class="col-12 col-md-3">
-                    <h4 class="title-item-bottom-footer">Thông tin công ty</h4>
-                    <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="">Trang
-                        chủ</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Giới thiệu</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Dự án bất động
-                        sản</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Tin tức</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Liên hệ</a></p>
+                    <h4 class="title-item-bottom-footer">Company Information</h4>
+                    <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="/trang-chu">Home</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/gioi-thieu">About</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/san-pham">Real Estate Projects</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/tin-tuc">News</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/lien-he">Contact</a></p>
                 </div>
                 <div class="col-12 col-md-3">
-                    <h4 class="title-item-bottom-footer">Chính sách hoạt động</h4>
-                    <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="">Trang
-                        chủ</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Giới thiệu</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Dự án bất động
-                        sản</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Tin tức</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Liên hệ</a></p>
+                    <h4 class="title-item-bottom-footer">Operating Policies</h4>
+                    <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="/trang-chu">Home</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/gioi-thieu">About</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/san-pham">Real Estate Projects</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/tin-tuc">News</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/lien-he">Contact</a></p>
                 </div>
                 <div class="col-12 col-md-3">
-                    <h4 class="title-item-bottom-footer">Hỗ trợ khách hàng</h4>
-                    <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="">Trang
-                        chủ</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Giới thiệu</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Dự án bất động
-                        sản</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Tin tức</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Liên hệ</a></p>
+                    <h4 class="title-item-bottom-footer">Customer Support</h4>
+                    <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="/trang-chu">Home</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/gioi-thieu">About</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/san-pham">Real Estate Projects</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/tin-tuc">News</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/lien-he">Contact</a></p>
                 </div>
                 <div class="col-12 col-md-3">
-                    <h4 class="title-item-bottom-footer">Kết nối với chúng tôi</h4>
-                    <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="">Trang
-                        chủ</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Giới thiệu</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Dự án bất động
-                        sản</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Tin tức</a></p>
-                    <p class="desc-item-bottom-footer"><a class="a-text" href="">Liên hệ</a></p>
+                    <h4 class="title-item-bottom-footer">Connect With Us</h4>
+                    <p class="desc-item-bottom-footer desc-1"><a class="a-text" href="/trang-chu">Home</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/gioi-thieu">About</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/san-pham">Real Estate Projects</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/tin-tuc">News</a></p>
+                    <p class="desc-item-bottom-footer"><a class="a-text" href="/lien-he">Contact</a></p>
                 </div>
             </div>
         </div>
     </div>
     <div class="bottom-footer-2">
-        <div class="text-center desc-bottom-footer-2">@ Bản quyền thuộc về Happy Team |
-            Cung cấp bởi <a class="a-text group-name" href="#">HappyTeam</a></div>
+        <div class="text-center desc-bottom-footer-2">&copy; Copyright EstateCRM |
+            Powered by <a class="a-text group-name" href="#">EstateCRM</a></div>
     </div>
     </div>
 </footer>

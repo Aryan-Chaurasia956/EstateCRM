@@ -4,9 +4,14 @@ import java.util.Map;
 import java.util.TreeMap;
 
 public enum District {
-    QUAN_2("Quận 2"),
-    QUAN_1("Quận 1"),
-    QUAN_4("Quận 4");
+    QUAN_1("Mumbai (Bandra West)"),
+    QUAN_2("New Delhi (South Delhi)"),
+    QUAN_3("Bengaluru (Koramangala)"),
+    QUAN_4("Gurugram (DLF Phase 2)"),
+    QUAN_5("Hyderabad (Gachibowli)"),
+    QUAN_6("Pune (Koregaon Park)"),
+    QUAN_7("Chennai (Adyar)"),
+    QUAN_8("Noida (Sector 62)");
 
     private String districtName;
     District(String districtName) {
